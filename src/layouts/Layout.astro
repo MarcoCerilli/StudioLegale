@@ -153,6 +153,12 @@ const faqJsonLd = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     
+    <!-- Preload LCP Hero WebP Image per Core Web Vitals -->
+    <link rel="preload" as="image" href="/images/hero-avvocato.webp" type="image/webp" fetchpriority="high" />
+
+    <!-- Google Site Verification (supporto sia meta che file html) -->
+    <meta name="google-site-verification" content="google1611b3a5599ec0a1" />
+
     <meta name="generator" content={Astro.generator} />
     
     <!-- SEO di base -->

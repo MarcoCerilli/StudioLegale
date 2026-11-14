@@ -3,11 +3,19 @@
 
 <section id="home" class="relative h-[92dvh] md:h-[90dvh] min-h-140 flex items-center overflow-hidden bg-sepia-dark pt-16 md:pt-20">
   <div class="absolute inset-0 z-0">
-    <img
-      src="/images/hero-avvocato.jpg"
-      alt="Studio Legale Avvocato Anna Fusco Terracina"
-      class="object-cover w-full h-full opacity-95 object-center"
-    />
+    <picture>
+      <source srcset="/images/hero-avvocato.webp" type="image/webp" />
+      <img
+        src="/images/hero-avvocato.jpg"
+        alt="Studio Legale Avvocato Anna Fusco Terracina"
+        width="1376"
+        height="768"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="object-cover w-full h-full opacity-95 object-center"
+      />
+    </picture>
     <!-- Gradienti schiariti e caldi per valorizzare la luminosa foto diurna mantenendo la leggibilità -->
     <div class="absolute inset-0 bg-linear-to-r from-black/70 via-black/35 to-transparent md:from-black/60 md:via-black/20"></div>
     <div class="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-black/20"></div>

@@ -270,14 +270,31 @@ const servicesList = Object.entries(dettagliServizi);
     });
   });
 
+  // Ripristina lo scroll quando il modale si chiude (incluso tasto ESC)
+  modals.forEach(modal => {
+    modal.addEventListener('close', () => {
+      document.body.style.overflow = '';
+    });
+  });
+
   // Chiudi cliccando fuori dal modale
   modals.forEach(modal => {
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
         (modal as HTMLDialogElement).close();
-        document.body.style.overflow = '';
       }
     });
+  });
+
+  // Chiudi il modale se viene avviata la chat
+  document.addEventListener('click', (e) => {
+    const trigger = (e.target as HTMLElement).closest('[data-open-chat]');
+    if (trigger) {
+      const openModal = document.querySelector('dialog[open]') as HTMLDialogElement;
+      if (openModal) {
+        openModal.close();
+      }
+    }
   });
 
   // Apri modale se specificato nell'URL (es: #servizio-diritto-penale)
