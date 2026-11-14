@@ -7,7 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "clean:deployments": "node scripts/clean-vercel-deployments.mjs"
+    "clean:deployments": "node scripts/clean-vercel-deployments.mjs",
+    "export:zip": "node scripts/create-gmail-zip.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
