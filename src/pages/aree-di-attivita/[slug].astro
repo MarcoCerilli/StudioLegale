@@ -1,0 +1,340 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Contact from "../../components/Contact.astro";
+import Footer from "../../components/Footer.astro";
+import { areeLegali, type AreaLegale } from "../../data/aree";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  HelpCircle,
+  Landmark,
+  MapPin,
+  Phone,
+  Scale,
+  ShieldCheck,
+} from "@lucide/astro";
+
+export function getStaticPaths() {
+  return areeLegali.map((area) => ({
+    params: { slug: area.slug },
+    props: { area },
+  }));
+}
+
+interface Props {
+  area: AreaLegale;
+}
+
+const { area } = Astro.props;
+
+const siteUrl = "https://www.avvocatoannafusco.it";
+const pageUrl = `${siteUrl}/aree-di-attivita/${area.slug}/`;
+const otherAreas = areeLegali.filter((item) => item.slug !== area.slug);
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": `${siteUrl}/`,
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Aree di Attività",
+      "item": `${siteUrl}/#servizi`,
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": area.title,
+      "item": pageUrl,
+    },
+  ],
+};
+
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": `${pageUrl}#service`,
+  "name": `${area.title} — Avvocato a Terracina`,
+  "serviceType": area.serviceType,
+  "description": area.seoDescription,
+  "url": pageUrl,
+  "provider": {
+    "@id": `${siteUrl}/#attorney`,
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Terracina" },
+    { "@type": "City", "name": "San Felice Circeo" },
+    { "@type": "City", "name": "Sabaudia" },
+    { "@type": "City", "name": "Fondi" },
+    { "@type": "City", "name": "Pontinia" },
+    { "@type": "City", "name": "Latina" },
+    { "@type": "City", "name": "Roma" },
+  ],
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": area.faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.a,
+    },
+  })),
+};
+---
+
+<Layout
+  title={area.seoTitle}
+  description={area.seoDescription}
+  keywords={area.keywords}
+  extraJsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+>
+  <Navbar />
+
+  <main>
+    <!-- Hero della pagina tematica -->
+    <section class="relative bg-sepia-dark text-cream pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden">
+      <div class="absolute inset-0 bg-linear-to-br from-charcoal/55 via-sepia-dark to-rosewood/20 pointer-events-none"></div>
+
+      <div class="relative z-10 container mx-auto px-6 max-w-5xl">
+        <nav aria-label="Breadcrumb" class="mb-6 text-[11px] uppercase tracking-widest text-cream/70 flex flex-wrap items-center gap-2">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/#servizi" class="hover:text-white transition-colors">Aree di Attività</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-rosewood-light font-semibold">{area.title}</span>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <span class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.28em] text-rosewood-light">
+            <Scale class="w-3.5 h-3.5" />
+            <span>Studio Legale Avv. Anna Fusco • Via Palermo 16, Terracina</span>
+          </span>
+          {area.tag && (
+            <span class="bg-rosewood text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+              {area.tag}
+            </span>
+          )}
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl md:text-6xl font-serif tracking-tight leading-tight text-white mb-6">
+          {area.h1}
+        </h1>
+
+        <div class="space-y-4 text-sm sm:text-base md:text-lg text-cream/90 font-light leading-relaxed max-w-3xl mb-8">
+          {area.intro.map((paragrafo) => (
+            <p>{paragrafo}</p>
+          ))}
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+          <button
+            type="button"
+            data-open-chat
+            data-chat-msg={area.chatPrompt}
+            class="cursor-pointer inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-white text-rosewood font-bold rounded-full shadow-lg hover:bg-rosewood hover:text-white transition-all duration-300 text-xs uppercase tracking-[0.18em] min-h-12"
+          >
+            <span>Richiedi Consulenza</span>
+            <ArrowRight class="w-4 h-4" />
+          </button>
+
+          <a
+            href="tel:+393291246316"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 border border-white/40 hover:border-white text-white rounded-full bg-white/5 hover:bg-white/15 transition-all duration-300 text-xs uppercase tracking-[0.18em] font-semibold min-h-12"
+          >
+            <Phone class="w-4 h-4 text-rosewood-light" />
+            <span>+39 329 124 6316</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competenze e Focus -->
+    <section class="py-16 md:py-20 bg-cream">
+      <div class="container mx-auto px-6 max-w-5xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
+          <div class="md:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-rosewood-light/15 shadow-xs">
+            <span class="text-rosewood text-[10px] font-bold uppercase tracking-[0.3em] block mb-2">
+              Ambiti di Intervento
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-serif text-charcoal mb-5">
+              Cosa trattiamo in {area.title}
+            </h2>
+            <ul class="space-y-3.5">
+              {area.punti.map((punto) => (
+                <li class="flex items-start gap-3">
+                  <CheckCircle2 class="w-5 h-5 text-rosewood shrink-0 mt-0.5" />
+                  <span class="text-charcoal/85 text-sm sm:text-base font-normal leading-snug">{punto}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="md:col-span-5 bg-charcoal text-cream p-6 sm:p-8 rounded-3xl flex flex-col justify-between">
+            <div>
+              <span class="text-rosewood-light text-[10px] font-bold uppercase tracking-[0.3em] block mb-3">
+                Focus dello Studio
+              </span>
+              <p class="text-xl sm:text-2xl font-serif italic leading-snug mb-6">
+                {area.focus}
+              </p>
+            </div>
+
+            <div class="pt-5 border-t border-white/10 space-y-2 text-xs text-cream/80 font-light">
+              <div class="flex items-center gap-2">
+                <ShieldCheck class="w-4 h-4 text-rosewood-light shrink-0" />
+                <span>Ordine degli Avvocati di Roma • Tessera N. A36343</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <MapPin class="w-4 h-4 text-rosewood-light shrink-0" />
+                <span>Studio a Terracina in Via Palermo 16 (LT)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metodo di lavoro + Fori e Territorio -->
+    <section class="py-16 md:py-20 bg-white border-t border-rosewood-light/15">
+      <div class="container mx-auto px-6 max-w-5xl">
+        <div class="max-w-2xl mb-10">
+          <span class="text-rosewood text-[10px] font-bold uppercase tracking-[0.3em] block mb-2">
+            Metodo Operativo
+          </span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-serif text-charcoal tracking-tight">
+            Come lavoriamo sul tuo caso a Terracina
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          {area.approccio.map((step, index) => (
+            <div class="bg-[#fcfbf9] p-6 rounded-3xl border border-rosewood-light/20">
+              <span class="text-rosewood font-serif italic text-lg block mb-2">0{index + 1}.</span>
+              <h3 class="text-base sm:text-lg font-serif font-semibold text-charcoal mb-2">
+                {step.titolo}
+              </h3>
+              <p class="text-xs sm:text-sm text-charcoal/75 font-light leading-relaxed">
+                {step.descrizione}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div class="bg-cream border border-rosewood-light/25 rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <div>
+            <div class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.28em] text-rosewood mb-2">
+              <Landmark class="w-4 h-4" />
+              <span>Fori e Uffici Giudiziari</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-serif text-charcoal mb-3">
+              Competenza territoriale a Terracina, Latina e Roma
+            </h3>
+            <p class="text-xs sm:text-sm text-charcoal/75 font-light leading-relaxed">
+              Dalla sede di Terracina (Via Palermo 16) lo Studio assiste regolarmente clienti residenti a Terracina, San Felice Circeo, Sabaudia, Fondi, Monte San Biagio, Pontinia e Latina.
+            </p>
+          </div>
+
+          <ul class="space-y-2.5">
+            {area.ufficiGiudiziari.map((ufficio) => (
+              <li class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-xl border border-rosewood-light/15 text-xs sm:text-sm text-charcoal font-medium">
+                <CheckCircle2 class="w-4 h-4 text-rosewood shrink-0" />
+                <span>{ufficio}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ specifiche dell'area -->
+    <section class="py-16 md:py-20 bg-cream border-t border-rosewood-light/15" aria-labelledby="area-faq-heading">
+      <div class="container mx-auto px-6 max-w-4xl">
+        <div class="text-center mb-10 md:mb-12">
+          <div class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-rosewood bg-rosewood/10 px-4 py-1.5 rounded-full mb-3">
+            <HelpCircle class="w-3.5 h-3.5" />
+            <span>Domande Frequenti</span>
+          </div>
+          <h2 id="area-faq-heading" class="text-2xl sm:text-3xl md:text-4xl font-serif text-charcoal tracking-tight">
+            FAQ su {area.title} a Terracina
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          {area.faqs.map((faq) => (
+            <details class="group bg-white border border-rosewood-light/25 rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:border-rosewood/50 hover:shadow-sm">
+              <summary class="flex justify-between items-center cursor-pointer list-none select-none font-serif text-base sm:text-lg text-charcoal group-open:text-rosewood font-medium">
+                <span class="pr-4">{faq.q}</span>
+                <span class="shrink-0 w-8 h-8 rounded-full bg-cream border border-rosewood-light/30 flex items-center justify-center text-charcoal/70 group-open:rotate-180 group-open:bg-rosewood group-open:text-white transition-transform duration-300">
+                  <ChevronDown class="w-4 h-4" />
+                </span>
+              </summary>
+              <div class="mt-4 pt-4 border-t border-rosewood-light/15 text-charcoal/80 text-xs sm:text-sm md:text-[15px] font-light leading-relaxed">
+                <p>{faq.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Altre aree + link alla Home -->
+    <section class="py-14 md:py-16 bg-white border-t border-rosewood-light/15">
+      <div class="container mx-auto px-6 max-w-5xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-rosewood text-[10px] font-bold uppercase tracking-[0.3em] block mb-1">
+              Esplora lo Studio
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-serif text-charcoal">
+              Altre Aree di Attività a Terracina
+            </h2>
+          </div>
+
+          <a
+            href="/"
+            class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-rosewood hover:text-sepia-dark transition-colors"
+          >
+            <ArrowLeft class="w-4 h-4" />
+            <span>Torna allo Studio Legale Avvocato a Terracina</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {otherAreas.map((other) => (
+            <a
+              href={`/aree-di-attivita/${other.slug}`}
+              class="group p-5 rounded-2xl bg-[#fcfbf9] border border-rosewood-light/20 hover:border-rosewood/40 hover:shadow-sm transition-all flex items-center justify-between gap-3"
+            >
+              <div>
+                <h3 class="font-serif text-base text-charcoal group-hover:text-rosewood transition-colors font-medium">
+                  {other.title}
+                </h3>
+                <p class="text-xs text-charcoal/65 font-light mt-1 line-clamp-2">
+                  {other.focus}
+                </p>
+              </div>
+              <ArrowRight class="w-4 h-4 text-rosewood shrink-0 group-hover:translate-x-1 transition-transform" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Contact />
+  </main>
+
+  <Footer />
+</Layout>

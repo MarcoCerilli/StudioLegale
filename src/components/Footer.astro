@@ -1,5 +1,10 @@
 ---
 import { MapPin, Phone, ShieldCheck, Share2, Mail, AtSign, Download, ArrowUp } from "@lucide/astro";
+import { areeLegali } from "../data/aree";
+
+const isHome = Astro.url.pathname === "/";
+const topHref = isHome ? "#home" : "/";
+const sectionHref = (hash: string) => (isHome ? hash : `/${hash}`);
 ---
 
 <footer class="bg-sepia-dark text-cream pt-8 pb-24 md:py-7 px-4 sm:px-6 border-t border-rosewood-light/20 relative z-20 text-xs">
@@ -91,7 +96,7 @@ import { MapPin, Phone, ShieldCheck, Share2, Mail, AtSign, Download, ArrowUp } f
       {/* Navigazione di servizio e Torna in alto (senza CTA duplicati) */}
       <div class="flex flex-col items-center sm:items-end gap-2 shrink-0">
         <a 
-          href="#home"
+          href={topHref}
           class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-cream hover:text-white transition-all text-[10px] uppercase tracking-wider font-semibold group cursor-pointer shadow-xs active:scale-95"
           aria-label="Torna all'inizio della pagina"
         >
@@ -100,17 +105,31 @@ import { MapPin, Phone, ShieldCheck, Share2, Mail, AtSign, Download, ArrowUp } f
         </a>
         
         <nav class="flex items-center justify-center sm:justify-end gap-1.5 text-[11px] text-cream/80 font-medium tracking-wider" aria-label="Navigazione rapida sezioni">
-          <a href="#chi-sono" class="px-2.5 py-1 rounded-md hover:bg-white/10 hover:text-white transition-colors cursor-pointer">Profilo</a>
+          <a href={sectionHref("#chi-sono")} class="px-2.5 py-1 rounded-md hover:bg-white/10 hover:text-white transition-colors cursor-pointer">Profilo</a>
           <span class="text-white/20">•</span>
-          <a href="#servizi" class="px-2.5 py-1 rounded-md hover:bg-white/10 hover:text-white transition-colors cursor-pointer">Attività</a>
+          <a href={sectionHref("#servizi")} class="px-2.5 py-1 rounded-md hover:bg-white/10 hover:text-white transition-colors cursor-pointer">Attività</a>
           <span class="text-white/20">•</span>
-          <a href="#attestati" class="px-2.5 py-1 rounded-md hover:bg-white/10 hover:text-white transition-colors cursor-pointer">Attestati</a>
+          <a href={sectionHref("#attestati")} class="px-2.5 py-1 rounded-md hover:bg-white/10 hover:text-white transition-colors cursor-pointer">Attestati</a>
           <span class="text-white/20">•</span>
-          <a href="#faq" class="px-2.5 py-1 rounded-md hover:bg-white/10 hover:text-white transition-colors cursor-pointer">FAQ</a>
+          <a href={sectionHref("#faq")} class="px-2.5 py-1 rounded-md hover:bg-white/10 hover:text-white transition-colors cursor-pointer">FAQ</a>
         </nav>
       </div>
     </div>
 
+  </div>
+
+  {/* Collegamenti alle Aree Legali */}
+  <div class="max-w-6xl mx-auto mt-6 pt-4 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3">
+    <span class="text-[9px] uppercase tracking-[0.25em] text-rosewood-light/85 font-bold shrink-0">
+      Aree Legali a Terracina
+    </span>
+    <nav class="flex flex-wrap items-center justify-center md:justify-end gap-x-3 gap-y-1 text-[11px] text-cream/75" aria-label="Aree di attività legale">
+      {areeLegali.map((area) => (
+        <a href={`/aree-di-attivita/${area.slug}`} class="hover:text-white hover:underline underline-offset-4 transition-colors">
+          {area.title}
+        </a>
+      ))}
+    </nav>
   </div>
 
   {/* Barra Copyright compatta */}
@@ -138,7 +157,15 @@ import { MapPin, Phone, ShieldCheck, Share2, Mail, AtSign, Download, ArrowUp } f
       }
     } else {
       await navigator.clipboard.writeText(window.location.origin);
-      alert("Link dello Studio Legale copiato negli appunti!");
+      const btn = document.getElementById('share-site-btn');
+      const label = btn?.querySelector('span');
+      if (label) {
+        const previous = label.textContent;
+        label.textContent = 'Link copiato';
+        setTimeout(() => {
+          label.textContent = previous;
+        }, 2000);
+      }
     }
   });
 </script>

@@ -1,93 +1,6 @@
 ---
-import { CheckCircle2, ShieldAlert } from "@lucide/astro";
-
-type Servizio = {
-  title: string;
-  tag?: string;
-  desc: string;
-  focus: string;
-  punti: string[];
-  icon: string;
-};
-
-const dettagliServizi: Record<string, Servizio> = {
-  "diritto-civile-e-famiglia": {
-    title: "Diritto Civile e Famiglia",
-    desc: "Assistenza giudiziale e stragiudiziale a Terracina e presso il Tribunale di Latina: gestione sensibile di separazioni, divorzi, affidamento dei minori, successioni e contratti.",
-    focus: "Tutela della persona, separazioni e accordi familiari nel Foro di Latina.",
-    punti: [
-      "Separazioni e divorzi consensuali e giudiziali",
-      "Affidamento minori e regolamentazione mantenimento",
-      "Successioni, eredità e donazioni",
-      "Contrattualistica civile e contenzioso immobiliare",
-    ],
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-12 h-12"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2m8-10a4 4 0 100-8 4 4 0 000 8zm14-2h-6m3-3v6" /></svg>`,
-  },
-  "diritto-penale": {
-    title: "Diritto Penale",
-    desc: "Difesa tecnica rigorosa in ogni grado del giudizio dinanzi al Tribunale di Latina, alla Corte d'Appello di Roma e agli uffici giudiziari del Lazio, a tutela dei diritti dell'indagato e della persona offesa.",
-    focus: "Difesa processuale e indagini difensive dinanzi a Tribunale e Procura.",
-    punti: [
-      "Reati contro la persona e il patrimonio",
-      "Assistenza fin dalla fase delle indagini preliminari",
-      "Costituzione di parte civile per risarcimento",
-      "Difesa nei procedimenti penali a Latina e Roma",
-    ],
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-12 h-12"><path d="M3 6l3 12h12l3-12m-9 6v6m-4-6l1 6m7-6l-1 6M5 20h14M12 3v3" /></svg>`,
-  },
-  "immigrazione-e-cittadinanza": {
-    title: "Immigrazione",
-    tag: "Verifica Requisiti",
-    desc: "Assistenza legale per l'ottenimento e il rinnovo di permessi di soggiorno, cittadinanza italiana e ricongiungimenti familiari per la comunità di Terracina e dell'agro pontino.",
-    focus: "Tutela dei diritti dei cittadini stranieri e gestione pratica dei visti.",
-    punti: [
-      "Permesso di soggiorno e Rinnovi",
-      "Ricongiungimento familiare",
-      "Pratiche per Cittadinanza Italiana",
-      "Ricorsi contro espulsioni e visti negati",
-    ],
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-12 h-12"><path d="M12 21l-2-2m2 2l2-2m-2 2V12m0 0l-4-4m4 4l4-4M3 7h18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4" /></svg>`,
-  },
-  "risarcimento-danni": {
-    title: "Risarcimento e Infortunistica",
-    tag: "A Risultato",
-    desc: "Gestione completa dei risarcimenti per incidenti stradali (con attenzione alla viabilità locale e all'asse SS 148 Pontina), infortuni sul lavoro e casi di malasanità a Terracina e provincia.",
-    focus: "Infortunistica Stradale a Terracina e Malasanità: zero anticipi spese.",
-    punti: [
-      "Infortunistica Stradale: gestione sinistri (senza spese per l'assistito)",
-      "Responsabilità Medica: valutazione preliminare per errori sanitari",
-      "Infortuni sul Lavoro: tutela del danno biologico e patrimoniale",
-      "Supporto di medici legali convenzionati per perizie accurate",
-    ],
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-12 h-12"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.407 2.67 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.407-2.67-1M12 16v-1m4-12H8a2 2 0 00-2 2v14a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2z" /></svg>`,
-  },
-  "diritto-del-lavoro": {
-    title: "Diritto del Lavoro",
-    desc: "Tutela dei lavoratori, professionisti e imprese del territorio di Terracina e Latina in materia di licenziamenti, differenze retributive, recupero crediti e vertenze contrattuali.",
-    focus: "Vertenze lavorative e accordi conciliativi nel territorio pontino.",
-    punti: [
-      "Impugnazione licenziamenti e tutele reintegratorie",
-      "Recupero crediti e differenze retributive da lavoro",
-      "Mobbing, demansionamento e stress lavoro-correlato",
-      "Consulenza contrattuale e accordi aziendali",
-    ],
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-12 h-12"><path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>`,
-  },
-  "diritto-amministrativo": {
-    title: "Diritto Amministrativo",
-    desc: "Rapporti con la Pubblica Amministrazione e gestione dei ricorsi dinanzi al TAR del Lazio (Sezione Distaccata di Latina e Roma) in materia edilizia, urbanistica, appalti e demanio.",
-    focus: "Protezione del cittadino e dell'impresa nei ricorsi al TAR.",
-    punti: [
-      "Ricorsi al TAR Latina e TAR Roma",
-      "Edilizia, urbanistica e titoli concessori",
-      "Appalti pubblici e contenzioso amministrativo",
-      "Pubblico impiego e controversie con enti locali",
-    ],
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-12 h-12"><path d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" /></svg>`,
-  }
-};
-
-const servicesList = Object.entries(dettagliServizi);
+import { CheckCircle2, ShieldAlert, ArrowRight } from "@lucide/astro";
+import { areeLegali } from "../data/aree";
 ---
 
 <section id="servizi" class="py-16 md:py-20 bg-cream">
@@ -106,11 +19,10 @@ const servicesList = Object.entries(dettagliServizi);
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-      {servicesList.map(([slug, s], index) => (
-        <button 
-          data-service-id={slug}
-          class="service-card group bg-white p-6 sm:p-8 border border-rosewood-light/10 rounded-3xl transition-all duration-700 relative overflow-hidden flex flex-col justify-between hover:shadow-[0_30px_60px_rgba(74,52,52,0.08)] hover:-translate-y-2 text-left w-full h-full cursor-pointer focus:outline-none focus:ring-4 focus:ring-rosewood/20"
-          aria-label={`Scopri di più su ${s.title}`}
+      {areeLegali.map((s, index) => (
+        <article
+          data-service-card={s.slug}
+          class="service-card group bg-white p-6 sm:p-8 border border-rosewood-light/10 rounded-3xl transition-all duration-700 relative overflow-hidden flex flex-col justify-between hover:shadow-[0_30px_60px_rgba(74,52,52,0.08)] hover:-translate-y-2 text-left w-full h-full cursor-pointer"
         >
           {s.tag && (
             <div class="absolute top-6 right-6 bg-rosewood text-white text-[8px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full z-20 shadow-lg">
@@ -121,60 +33,143 @@ const servicesList = Object.entries(dettagliServizi);
           <div class="absolute top-0 right-0 w-32 h-32 bg-cream rounded-bl-full translate-x-32 -translate-y-32 group-hover:translate-x-16 group-hover:-translate-y-16 transition-transform duration-700 ease-out z-0"></div>
 
           <div class="relative z-10 flex-grow">
-            <div class="text-rosewood mb-8 transform group-hover:scale-110 transition-transform duration-500" set:html={s.icon} />
+            <div class="text-rosewood mb-8 transform group-hover:scale-110 transition-transform duration-500">
+              {s.iconKey === "civile" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-12 h-12" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2m8-10a4 4 0 100-8 4 4 0 000 8zm14-2h-6m3-3v6" />
+                </svg>
+              )}
+              {s.iconKey === "penale" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-12 h-12" aria-hidden="true">
+                  <path d="M3 6l3 12h12l3-12m-9 6v6m-4-6l1 6m7-6l-1 6M5 20h14M12 3v3" />
+                </svg>
+              )}
+              {s.iconKey === "immigrazione" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-12 h-12" aria-hidden="true">
+                  <path d="M12 21l-2-2m2 2l2-2m-2 2V12m0 0l-4-4m4 4l4-4M3 7h18" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              )}
+              {s.iconKey === "risarcimento" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-12 h-12" aria-hidden="true">
+                  <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.407 2.67 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.407-2.67-1M12 16v-1m4-12H8a2 2 0 00-2 2v14a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2z" />
+                </svg>
+              )}
+              {s.iconKey === "lavoro" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-12 h-12" aria-hidden="true">
+                  <path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              )}
+              {s.iconKey === "amministrativo" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-12 h-12" aria-hidden="true">
+                  <path d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+                </svg>
+              )}
+            </div>
 
             <h3 class="text-2xl font-serif mb-4 uppercase tracking-tight text-charcoal group-hover:text-rosewood transition-colors duration-300">
-              {s.title}
+              <a
+                href={`/aree-di-attivita/${s.slug}`}
+                class="hover:underline decoration-rosewood/40 underline-offset-4 focus-visible:outline-2 focus-visible:outline-rosewood rounded-sm"
+              >
+                {s.title}
+              </a>
             </h3>
 
             <p class="text-sepia-dark/80 text-[15px] leading-relaxed mb-6 font-light line-clamp-3">
-              {s.desc}
+              {s.shortDesc}
             </p>
           </div>
-          
-          <div class="relative z-10 mt-auto pt-4 border-t border-rosewood-light/10 flex items-center justify-between">
-             <span class="text-[10px] uppercase tracking-widest text-rosewood font-bold group-hover:text-rosewood-light transition-colors">Scopri di più</span>
-             <svg class="w-4 h-4 text-rosewood group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-             </svg>
+
+          <div class="relative z-10 mt-auto pt-4 border-t border-rosewood-light/15 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              data-service-id={s.slug}
+              class="open-service-modal cursor-pointer text-[10px] uppercase tracking-widest text-charcoal/70 hover:text-rosewood font-bold transition-colors py-1.5 focus-visible:outline-2 focus-visible:outline-rosewood rounded-sm"
+              aria-label={`Anteprima rapida su ${s.title}`}
+            >
+              Anteprima
+            </button>
+
+            <a
+              href={`/aree-di-attivita/${s.slug}`}
+              aria-label={`Approfondisci ${s.title} a Terracina`}
+              class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-rosewood font-bold hover:text-sepia-dark transition-colors py-1.5 focus-visible:outline-2 focus-visible:outline-rosewood rounded-sm"
+            >
+              <span>Approfondisci</span>
+              <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </a>
           </div>
 
           <span class="absolute top-8 right-8 text-7xl font-serif text-charcoal/5 pointer-events-none group-hover:text-rosewood/15 transition-colors duration-700 z-0">
             0{index + 1}
           </span>
-        </button>
+        </article>
       ))}
     </div>
   </div>
 </section>
 
 <!-- Modals per ogni servizio -->
-{servicesList.map(([slug, s]) => (
-  <dialog id={`modal-${slug}`} class="service-modal backdrop:bg-charcoal/80 backdrop:backdrop-blur-sm bg-transparent w-full h-full max-w-none max-h-none m-0 p-0 fixed inset-0 z-50">
+{areeLegali.map((s) => (
+  <dialog id={`modal-${s.slug}`} class="service-modal backdrop:bg-charcoal/80 backdrop:backdrop-blur-sm bg-transparent w-full h-full max-w-none max-h-none m-0 p-0 fixed inset-0 z-50">
     <div class="w-full h-full overflow-y-auto flex items-center justify-center p-2.5 sm:p-4 md:p-8">
       <div class="bg-cream w-full max-w-4xl rounded-[2rem] shadow-2xl relative overflow-hidden flex flex-col max-h-full">
-        
+
         {/* Pulsante chiusura */}
-        <button 
-          class="close-modal absolute top-6 right-6 w-12 h-12 bg-white rounded-full flex items-center justify-center text-rosewood shadow-md hover:bg-rosewood hover:text-white transition-colors z-20 focus:outline-none focus:ring-4 focus:ring-rosewood/20"
-          data-target={`modal-${slug}`}
+        <button
+          type="button"
+          class="close-modal cursor-pointer absolute top-6 right-6 w-12 h-12 bg-white rounded-full flex items-center justify-center text-rosewood shadow-md hover:bg-rosewood hover:text-white transition-colors z-20 focus:outline-none focus:ring-4 focus:ring-rosewood/20"
+          data-target={`modal-${s.slug}`}
           aria-label="Chiudi finestra"
         >
-          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
 
         <div class="p-4 md:p-6 overflow-y-auto w-full">
           {/* Titolo e Icona */}
-          <div class="mb-4 flex flex-col md:flex-row items-start md:items-center gap-3 md:gap-4">
-            <div class="w-8 h-8 md:w-10 md:h-10 text-rosewood/40 shrink-0" set:html={s.icon} />
+          <div class="mb-4 flex flex-col md:flex-row items-start md:items-center gap-3 md:gap-4 pr-12">
+            <div class="w-8 h-8 md:w-10 md:h-10 text-rosewood/50 shrink-0">
+              {s.iconKey === "civile" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-full h-full" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2m8-10a4 4 0 100-8 4 4 0 000 8zm14-2h-6m3-3v6" />
+                </svg>
+              )}
+              {s.iconKey === "penale" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-full h-full" aria-hidden="true">
+                  <path d="M3 6l3 12h12l3-12m-9 6v6m-4-6l1 6m7-6l-1 6M5 20h14M12 3v3" />
+                </svg>
+              )}
+              {s.iconKey === "immigrazione" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-full h-full" aria-hidden="true">
+                  <path d="M12 21l-2-2m2 2l2-2m-2 2V12m0 0l-4-4m4 4l4-4M3 7h18" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              )}
+              {s.iconKey === "risarcimento" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-full h-full" aria-hidden="true">
+                  <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.407 2.67 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.407-2.67-1M12 16v-1m4-12H8a2 2 0 00-2 2v14a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2z" />
+                </svg>
+              )}
+              {s.iconKey === "lavoro" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-full h-full" aria-hidden="true">
+                  <path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              )}
+              {s.iconKey === "amministrativo" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-full h-full" aria-hidden="true">
+                  <path d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+                </svg>
+              )}
+            </div>
             <div>
               <h3 class="text-2xl md:text-3xl font-serif tracking-tight text-charcoal mb-1">
                 {s.title}<span class="text-rosewood">.</span>
               </h3>
               <p class="text-base md:text-lg font-serif italic text-sepia-dark leading-tight">
-                "{s.desc}"
+                "{s.shortDesc}"
               </p>
             </div>
           </div>
@@ -194,11 +189,11 @@ const servicesList = Object.entries(dettagliServizi);
 
             {/* Punti */}
             <div class="flex flex-col justify-center">
-               <h4 class="text-[10px] uppercase tracking-[0.2em] font-bold text-charcoal/40 mb-3">
+              <h4 class="text-[10px] uppercase tracking-[0.2em] font-bold text-charcoal/40 mb-3">
                 Competenze Specifiche
               </h4>
               <ul class="space-y-2">
-                {s.punti.map(punto => (
+                {s.punti.map((punto) => (
                   <li class="flex items-start gap-2">
                     <CheckCircle2 class="w-4 h-4 text-rosewood shrink-0 mt-0.5" />
                     <span class="text-charcoal/80 text-sm font-medium leading-tight">{punto}</span>
@@ -209,29 +204,37 @@ const servicesList = Object.entries(dettagliServizi);
           </div>
 
           <div class="mt-4 md:mt-6 flex flex-col sm:flex-row items-center gap-3 bg-rosewood/5 p-3 md:p-4 rounded-xl border border-rosewood/10">
-              <ShieldAlert class="w-6 h-6 text-rosewood opacity-50 shrink-0 hidden sm:block" />
-              <div>
-                <h5 class="text-[9px] font-bold uppercase tracking-widest text-charcoal mb-0.5">
-                  Etica Professionale
-                </h5>
-                <p class="text-charcoal/70 text-xs leading-tight">
-                  Lo Studio garantisce massima trasparenza sui costi e valutazione onesta della procedibilità, nel rispetto del codice deontologico.
-                </p>
-              </div>
+            <ShieldAlert class="w-6 h-6 text-rosewood opacity-50 shrink-0 hidden sm:block" />
+            <div>
+              <h5 class="text-[9px] font-bold uppercase tracking-widest text-charcoal mb-0.5">
+                Etica Professionale
+              </h5>
+              <p class="text-charcoal/70 text-xs leading-tight">
+                Lo Studio garantisce massima trasparenza sui costi e valutazione onesta della procedibilità, nel rispetto del codice deontologico.
+              </p>
+            </div>
           </div>
-          
-          <div class="mt-4 md:mt-6 text-center pt-4 md:pt-5 border-t border-rosewood-light/20">
-             <button 
-               type="button" 
-               data-open-chat
-               data-chat-msg={`Salve, desidero richiedere una consulenza sul servizio: ${s.title}`}
-               class="trigger-wa inline-flex items-center justify-center gap-2 py-2.5 px-6 bg-[#25D366] text-white rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 hover:bg-[#1ebe5d] hover:scale-105 hover:shadow-[0_10px_20px_rgba(37,211,102,0.35)] cursor-pointer min-h-11"
-             >
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 shrink-0" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
-                </svg>
-                <span>Richiedi Consulenza Veloce</span>
-             </button>
+
+          <div class="mt-4 md:mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 pt-4 md:pt-5 border-t border-rosewood-light/20">
+            <button
+              type="button"
+              data-open-chat
+              data-chat-msg={s.chatPrompt}
+              class="trigger-wa inline-flex items-center justify-center gap-2 py-2.5 px-6 bg-[#25D366] text-white rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 hover:bg-[#1ebe5d] hover:scale-105 hover:shadow-[0_10px_20px_rgba(37,211,102,0.35)] cursor-pointer min-h-11"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 shrink-0" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
+              </svg>
+              <span>Richiedi Consulenza Veloce</span>
+            </button>
+
+            <a
+              href={`/aree-di-attivita/${s.slug}`}
+              class="inline-flex items-center justify-center gap-2 py-2.5 px-6 border border-rosewood/30 bg-white text-rosewood rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 hover:bg-rosewood hover:text-white min-h-11"
+            >
+              <span>Leggi la guida completa</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
           </div>
 
         </div>
@@ -243,26 +246,45 @@ const servicesList = Object.entries(dettagliServizi);
 <script>
   // Logica per i Modali
   const cards = document.querySelectorAll('.service-card');
+  const openBtns = document.querySelectorAll('.open-service-modal');
   const closeBtns = document.querySelectorAll('.close-modal');
   const modals = document.querySelectorAll('.service-modal');
 
-  cards.forEach(card => {
-    card.addEventListener('click', () => {
-      const id = card.getAttribute('data-service-id');
-      const modal = document.getElementById(`modal-${id}`) as HTMLDialogElement;
-      if (modal) {
-        modal.showModal();
-        document.body.style.overflow = 'hidden'; // Blocca lo scroll dietro
-      }
+  const legacySlugMap: Record<string, string> = {
+    'immigrazione-e-cittadinanza': 'immigrazione',
+  };
+
+  function openModalBySlug(slug: string | null) {
+    if (!slug) return;
+    const resolvedSlug = legacySlugMap[slug] ?? slug;
+    const modal = document.getElementById(`modal-${resolvedSlug}`) as HTMLDialogElement | null;
+    if (modal) {
+      modal.showModal();
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      if (target.closest('a, button')) return;
+      openModalBySlug(card.getAttribute('data-service-card'));
     });
   });
 
-  closeBtns.forEach(btn => {
+  openBtns.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openModalBySlug(btn.getAttribute('data-service-id'));
+    });
+  });
+
+  closeBtns.forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const targetId = btn.getAttribute('data-target');
       if (!targetId) return;
-      const modal = document.getElementById(targetId) as HTMLDialogElement;
+      const modal = document.getElementById(targetId) as HTMLDialogElement | null;
       if (modal) {
         modal.close();
         document.body.style.overflow = '';
@@ -271,14 +293,14 @@ const servicesList = Object.entries(dettagliServizi);
   });
 
   // Ripristina lo scroll quando il modale si chiude (incluso tasto ESC)
-  modals.forEach(modal => {
+  modals.forEach((modal) => {
     modal.addEventListener('close', () => {
       document.body.style.overflow = '';
     });
   });
 
   // Chiudi cliccando fuori dal modale
-  modals.forEach(modal => {
+  modals.forEach((modal) => {
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
         (modal as HTMLDialogElement).close();
@@ -290,33 +312,20 @@ const servicesList = Object.entries(dettagliServizi);
   document.addEventListener('click', (e) => {
     const trigger = (e.target as HTMLElement).closest('[data-open-chat]');
     if (trigger) {
-      const openModal = document.querySelector('dialog[open]') as HTMLDialogElement;
+      const openModal = document.querySelector('dialog[open]') as HTMLDialogElement | null;
       if (openModal) {
         openModal.close();
       }
     }
   });
 
-  // Apri modale se specificato nell'URL (es: #servizio-diritto-penale)
-  window.addEventListener('load', () => {
+  function openModalFromHash() {
     if (window.location.hash.startsWith('#servizio-')) {
       const slug = window.location.hash.replace('#servizio-', '');
-      const modal = document.getElementById(`modal-${slug}`) as HTMLDialogElement;
-      if (modal) {
-        modal.showModal();
-        document.body.style.overflow = 'hidden';
-      }
+      openModalBySlug(slug);
     }
-  });
+  }
 
-  window.addEventListener('hashchange', () => {
-     if (window.location.hash.startsWith('#servizio-')) {
-      const slug = window.location.hash.replace('#servizio-', '');
-      const modal = document.getElementById(`modal-${slug}`) as HTMLDialogElement;
-      if (modal) {
-        modal.showModal();
-        document.body.style.overflow = 'hidden';
-      }
-    }
-  });
+  window.addEventListener('load', openModalFromHash);
+  window.addEventListener('hashchange', openModalFromHash);
 </script>

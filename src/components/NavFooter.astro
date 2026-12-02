@@ -1,5 +1,8 @@
 ---
 import { Phone, Briefcase, Calendar } from "@lucide/astro";
+
+const isHome = Astro.url.pathname === "/";
+const serviziHref = isHome ? "#servizi" : "/#servizi";
 ---
 
 <!-- NavFooter: Barra di navigazione rapida inferiore per dispositivi mobili (ottimizzata per iOS Safari e PageSpeed) -->
@@ -18,7 +21,7 @@ import { Phone, Briefcase, Calendar } from "@lucide/astro";
   </a>
 
   <a 
-    href="#servizi"
+    href={serviziHref}
     class="flex-1 flex flex-col items-center justify-center py-1 rounded-full hover:bg-black/5 active:scale-95 transition-all text-charcoal min-h-11 focus-visible:outline-2 focus-visible:outline-rosewood"
     aria-label="Consulta le aree di attività"
   >

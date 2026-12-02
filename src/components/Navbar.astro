@@ -1,10 +1,16 @@
 ---
+const isHome = Astro.url.pathname === "/";
+const homeHref = isHome ? "#home" : "/";
+
 const navLinks = [
   { href: "#chi-sono", label: "Profilo" },
   { href: "#servizi", label: "Attività" },
   { href: "#attestati", label: "Attestati" },
   { href: "#faq", label: "FAQ" },
-];
+].map((link) => ({
+  ...link,
+  href: isHome ? link.href : `/${link.href}`,
+}));
 ---
 
 <nav 
@@ -15,7 +21,7 @@ const navLinks = [
   <div class="flex justify-between items-center w-full">
     {/* LOGO PIÙ GRANDE DA MOBILE */}
     <a 
-      href="#home" 
+      href={homeHref} 
       class="flex items-center gap-3 z-50 group min-h-11 focus-visible:outline-2 focus-visible:outline-cream focus-visible:rounded-full" 
       id="nav-logo"
       aria-label="Studio Legale Fusco - Torna all'inizio"

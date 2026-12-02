@@ -1,12 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
 ---
 
 <Layout
   title="Privacy Policy | Studio Legale Avv. Anna Fusco"
   description="Informativa sul trattamento dei dati personali ai sensi del Regolamento (UE) 2016/679 (GDPR)."
 >
-  <main class="max-w-3xl mx-auto px-6 py-24 text-sepia-dark space-y-6">
+  <Navbar />
+  <main class="max-w-3xl mx-auto px-6 pt-32 pb-20 text-sepia-dark space-y-6">
     <h1 class="text-3xl font-serif font-bold">Privacy Policy</h1>
     <p class="text-sm opacity-75">Informativa ai sensi dell&apos;art. 13 del Regolamento (UE) 2016/679 (GDPR)</p>
 
@@ -35,4 +38,5 @@ import Layout from "../layouts/Layout.astro";
       <a href="/" class="text-sm font-semibold underline">&larr; Torna alla Home</a>
     </div>
   </main>
+  <Footer />
 </Layout>

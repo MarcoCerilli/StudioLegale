@@ -2,30 +2,61 @@
 import '../styles/global.css';
 import WhatsAppWidget from '../components/WhatsAppWidget.astro';
 import NavFooter from '../components/NavFooter.astro';
+import { areeLegali } from '../data/aree';
 
 interface Props {
   title: string;
   description: string;
+  keywords?: string;
+  includeHomeSchemas?: boolean;
+  extraJsonLd?: Record<string, unknown>[];
 }
 
-const { title, description } = Astro.props;
+const defaultKeywords =
+  "avvocato terracina, avvocato a terracina, studio legale terracina, avvocato anna fusco, avvocato penalista terracina, avvocato divorzista terracina, diritto di famiglia terracina, infortunistica stradale terracina, risarcimento danni terracina, avvocato del lavoro terracina, studio legale latina, avvocato latina, avvocato roma";
+
+const {
+  title,
+  description,
+  keywords = defaultKeywords,
+  includeHomeSchemas = false,
+  extraJsonLd = [],
+} = Astro.props;
 
 // Meta vars
 const siteUrl = "https://www.avvocatoannafusco.it";
+const homeUrl = `${siteUrl}/`;
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 const logoUrl = `${siteUrl}/logo.png`;
 const ogImageUrl = `${siteUrl}/og-image.jpg`;
+
+const serializeJsonLd = (schema: Record<string, unknown>) =>
+  JSON.stringify(schema).replace(/</g, "\\u003c");
+
+const webSiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  "url": homeUrl,
+  "name": "Studio Legale Avvocato Anna Fusco - Terracina",
+  "inLanguage": "it-IT",
+};
 
 const attorneyJsonLd = {
   "@context": "https://schema.org",
   "@type": ["Attorney", "LegalService"],
   "@id": `${siteUrl}/#attorney`,
   "name": "Studio Legale Avvocato Anna Fusco - Terracina",
-  "alternateName": "Avvocato Anna Fusco Terracina",
+  "alternateName": [
+    "Avvocato Terracina - Anna Fusco",
+    "Studio Legale Fusco Terracina",
+    "Avvocato Anna Fusco Terracina",
+  ],
   "description": description,
-  "image": [ogImageUrl, logoUrl], 
+  "image": [ogImageUrl, logoUrl],
   "telephone": "+39 329 124 6316",
   "email": "ass.legale@gmail.com",
-  "url": siteUrl,
+  "url": homeUrl,
   "priceRange": "€€",
   "address": {
     "@type": "PostalAddress",
@@ -33,12 +64,12 @@ const attorneyJsonLd = {
     "addressLocality": "Terracina",
     "addressRegion": "LT",
     "postalCode": "04019",
-    "addressCountry": "IT"
+    "addressCountry": "IT",
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 41.2858, 
-    "longitude": 13.2431
+    "latitude": 41.2858,
+    "longitude": 13.2431,
   },
   "hasMap": "https://maps.google.com/?q=Via+Palermo+16+04019+Terracina+LT",
   "openingHoursSpecification": [
@@ -46,8 +77,8 @@ const attorneyJsonLd = {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       "opens": "09:00",
-      "closes": "19:30"
-    }
+      "closes": "19:30",
+    },
   ],
   "areaServed": [
     { "@type": "City", "name": "Terracina" },
@@ -58,22 +89,23 @@ const attorneyJsonLd = {
     { "@type": "City", "name": "Latina" },
     { "@type": "AdministrativeArea", "name": "Provincia di Latina" },
     { "@type": "City", "name": "Roma" },
-    { "@type": "AdministrativeArea", "name": "Lazio" }
+    { "@type": "AdministrativeArea", "name": "Lazio" },
   ],
   "founder": {
     "@type": "Person",
     "name": "Anna Fusco",
     "jobTitle": "Avvocato",
-    "description": "Avvocato iscritta all'Ordine degli Avvocati di Roma (Tessera N. A36343), con studio a Terracina. Oltre 15 anni di esperienza in diritto civile, penale, famiglia e lavoro.",
+    "description":
+      "Avvocato iscritta all'Ordine degli Avvocati di Roma (Tessera N. A36343), con studio a Terracina. Oltre 15 anni di esperienza in diritto civile, penale, famiglia e lavoro.",
     "memberOf": {
       "@type": "Organization",
       "name": "Ordine degli Avvocati di Roma",
-      "identifier": "A36343"
+      "identifier": "A36343",
     },
     "alumniOf": {
       "@type": "CollegeOrUniversity",
-      "name": "LUMSA Università"
-    }
+      "name": "LUMSA Università",
+    },
   },
   "knowsAbout": [
     "Diritto Civile",
@@ -84,8 +116,22 @@ const attorneyJsonLd = {
     "Infortunistica Stradale",
     "Diritto del Lavoro",
     "Immigrazione e Cittadinanza",
-    "Diritto Amministrativo"
-  ]
+    "Diritto Amministrativo",
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Aree di Attività Legale a Terracina",
+    "itemListElement": areeLegali.map((area) => ({
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "LegalService",
+        "name": `${area.title} — Avvocato a Terracina`,
+        "serviceType": area.serviceType,
+        "url": `${siteUrl}/aree-di-attivita/${area.slug}/`,
+        "description": area.shortDesc,
+      },
+    })),
+  },
 };
 
 const faqJsonLd = {
@@ -97,43 +143,53 @@ const faqJsonLd = {
       "name": "Come posso richiedere una prima consulenza con l'Avvocato a Terracina?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "È possibile richiedere un colloquio preliminare contattando direttamente lo Studio Legale Fusco al +39 329 124 6316, tramite chat o WhatsApp, oppure via email. Lo studio riceve su appuntamento in Via Palermo 16 a Terracina."
-      }
+        "text":
+          "È possibile richiedere un colloquio preliminare contattando direttamente lo Studio Legale Fusco al +39 329 124 6316, tramite chat o WhatsApp, oppure via email. Lo studio riceve su appuntamento in Via Palermo 16 a Terracina.",
+      },
     },
     {
       "@type": "Question",
       "name": "In quali materie legali è specializzato lo Studio dell'Avv. Anna Fusco a Terracina?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Lo Studio Legale dell'Avvocato Anna Fusco a Terracina offre assistenza in Diritto Civile e di Famiglia (separazioni, divorzi, successioni), Diritto Penale, Risarcimento Danni e Infortunistica Stradale, Diritto del Lavoro, Immigrazione e Diritto Amministrativo."
-      }
+        "text":
+          "Lo Studio Legale dell'Avvocato Anna Fusco a Terracina offre assistenza in Diritto Civile e di Famiglia (separazioni, divorzi, successioni), Diritto Penale, Risarcimento Danni e Infortunistica Stradale, Diritto del Lavoro, Immigrazione e Diritto Amministrativo.",
+      },
     },
     {
       "@type": "Question",
       "name": "Lo Studio Legale di Terracina assiste cause presso i Tribunali di Latina e Roma?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sì, l'Avvocato Anna Fusco è iscritta all'Ordine degli Avvocati di Roma e patrocina regolarmente cause presso il Tribunale di Latina, il Giudice di Pace di Terracina, la Corte d'Appello e i Tribunali di Roma e di tutto il Lazio."
-      }
+        "text":
+          "Sì, l'Avvocato Anna Fusco è iscritta all'Ordine degli Avvocati di Roma e patrocina regolarmente cause presso il Tribunale di Latina, il Giudice di Pace di Terracina, la Corte d'Appello e i Tribunali di Roma e di tutto il Lazio.",
+      },
     },
     {
       "@type": "Question",
       "name": "Dove si trova esattamente lo studio legale a Terracina?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Lo studio si trova in pieno centro a Terracina, in Via Palermo 16 (04019 - LT), facilmente accessibile anche per chi proviene da San Felice Circeo, Sabaudia, Fondi e Latina."
-      }
+        "text":
+          "Lo studio si trova in pieno centro a Terracina, in Via Palermo 16 (04019 - LT), facilmente accessibile anche per chi proviene da San Felice Circeo, Sabaudia, Fondi e Latina.",
+      },
     },
     {
       "@type": "Question",
       "name": "Come funziona l'assistenza per risarcimento danni e incidenti stradali a Terracina?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Per i sinistri stradali, infortuni e casi di responsabilità medica, lo studio opera con una valutazione preliminare gratuita del caso e formula a risultato, senza anticipo di spese legali per l'assistito e con il supporto di medici legali convenzionati."
-      }
-    }
-  ]
+        "text":
+          "Per i sinistri stradali, infortuni e casi di responsabilità medica, lo studio opera con una valutazione preliminare gratuita del caso e formula a risultato, senza anticipo di spese legali per l'assistito e con il supporto di medici legali convenzionati.",
+      },
+    },
+  ],
 };
+
+const jsonLdList: Record<string, unknown>[] = [
+  ...(includeHomeSchemas ? [webSiteJsonLd, attorneyJsonLd, faqJsonLd] : []),
+  ...extraJsonLd,
+];
 ---
 
 <!doctype html>
@@ -142,7 +198,7 @@ const faqJsonLd = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#faf9f6" />
-    
+
     <!-- Icone e Manifest -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
@@ -152,28 +208,27 @@ const faqJsonLd = {
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
-    
-    <!-- Preload LCP Hero WebP Image per Core Web Vitals -->
-    <link rel="preload" as="image" href="/images/hero-avvocato.webp" type="image/webp" fetchpriority="high" />
 
-    <!-- Google Site Verification (supporto sia meta che file html) -->
-    <meta name="google-site-verification" content="google1611b3a5599ec0a1" />
+    <!-- Preload LCP Hero WebP Image per Core Web Vitals -->
+    {includeHomeSchemas && (
+      <link rel="preload" as="image" href="/images/hero-avvocato.webp" type="image/webp" fetchpriority="high" />
+    )}
 
     <meta name="generator" content={Astro.generator} />
-    
+
     <!-- SEO di base -->
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="avvocato terracina, avvocato a terracina, studio legale terracina, avvocato anna fusco, avvocato penalista terracina, avvocato divorzista terracina, diritto di famiglia terracina, infortunistica stradale terracina, risarcimento danni terracina, avvocato del lavoro terracina, studio legale latina, avvocato latina, avvocato roma" />
-    <link rel="canonical" href={siteUrl} />
+    <meta name="keywords" content={keywords} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta name="geo.region" content="IT-LT" />
     <meta name="geo.placename" content="Terracina" />
     <meta name="geo.position" content="41.2858;13.2431" />
     <meta name="ICBM" content="41.2858, 13.2431" />
-    
+
     <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={siteUrl} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
@@ -182,23 +237,24 @@ const faqJsonLd = {
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={siteUrl} />
+    <meta property="twitter:url" content={canonicalUrl} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={ogImageUrl} />
 
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-    
-    <!-- Dati Strutturati Schema.org (Local Business / Attorney + FAQ) -->
-    <script type="application/ld+json" set:html={JSON.stringify(attorneyJsonLd)}></script>
-    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)}></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+
+    <!-- Dati Strutturati Schema.org -->
+    {jsonLdList.map((schema) => (
+      <script type="application/ld+json" set:html={serializeJsonLd(schema)} />
+    ))}
   </head>
   <body class="selection:bg-rosewood-light/30 overflow-x-hidden">
     <slot />
-    
+
     <WhatsAppWidget />
     <NavFooter />
   </body>
