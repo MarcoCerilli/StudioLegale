@@ -1,0 +1,468 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  HelpCircle,
+  Landmark,
+  Lock,
+  MapPin,
+  Phone,
+  Scale,
+  ShieldAlert,
+  ShieldCheck,
+} from "@lucide/astro";
+
+const siteUrl = "https://www.avvocatoannafusco.it";
+const pageUrl = `${siteUrl}/infortunistica-stradale-terracina/`;
+
+const pageTitle = "Infortunistica Stradale Terracina | Assistenza Legale Gratuita";
+const pageDescription =
+  "Incidente stradale a Terracina, Sabaudia, San Felice Circeo, Pontinia o Fondi? Assistenza legale gratuita a risultato, medico legale in sede, civile e penale.";
+const pageKeywords =
+  "infortunistica stradale terracina, infortunistica stradale sabaudia, infortunistica stradale san felice circeo, infortunistica stradale pontinia, infortunistica stradale fondi, assistenza legale gratuita incidente stradale terracina, avvocato incidenti stradali terracina, risarcimento danni sinistro latina, medico legale in sede terracina, lesioni stradali sospensione patente terracina";
+
+const pilastri = [
+  {
+    num: "01",
+    titolo: "Assistenza Legale Gratuita",
+    testo:
+      "Nessun anticipo di spese legali per aprire e gestire la pratica di risarcimento. Ti seguiamo dall'inizio alla fine senza gravare sul tuo bilancio familiare.",
+  },
+  {
+    num: "02",
+    titolo: "Pagamento in Percentuale al Risultato",
+    testo:
+      "Il compenso professionale è dovuto esclusivamente in percentuale al risultato ottenuto: massima trasparenza e interessi allineati fin dal primo colloquio.",
+  },
+  {
+    num: "03",
+    titolo: "Danni a Cose e Lesioni Lievi, Gravi e Mortali",
+    testo:
+      "Gestiamo ogni tipologia di sinistro stradale: dai sinistri con soli danni a cose e/o lesioni lievi fino alle macrolesioni invalidanti e ai sinistri mortali con tutela dei familiari.",
+  },
+  {
+    num: "04",
+    titolo: "Medico Legale in Sede",
+    testo:
+      "Disponiamo di medico legale direttamente in sede in Via Palermo 16 per visite, valutazioni del danno biologico e perizie medico-legali accurate a supporto del risarcimento.",
+  },
+];
+
+const tutelaCivile = [
+  "Risarcimento danni a cose: veicolo, riparazioni, valore commerciale, fermo tecnico e spese documentate",
+  "Risarcimento danni fisici: lesioni lievi, gravi e mortali, danno biologico, morale, esistenziale e patrimoniale",
+  "Gestione diretta con le compagnie assicurative, messa in mora e negoziazione assistita",
+  "Tutela integrale dei familiari nei sinistri gravi e mortali (incluso danno da perdita parentale)",
+];
+
+const tutelaPenale = [
+  "Sequestro del mezzo e istanze di dissequestro presso l'Autorità Giudiziaria",
+  "Procedimenti per lesioni personali stradali (art. 590-bis c.p.) e omicidio stradale",
+  "Sospensione o ritiro della patente di guida e ricorsi contro provvedimenti prefettizi",
+  "Difesa penale dell'indagato e costituzione di parte civile per la persona offesa dal sinistro",
+];
+
+const faqs = [
+  {
+    q: "L'assistenza legale per un incidente stradale è davvero gratuita senza anticipi?",
+    a: "Sì. Offriamo assistenza legale gratuita senza alcun anticipo di spese, con pagamento concordato esclusivamente in percentuale solo a risultato ottenuto.",
+  },
+  {
+    q: "Avete un medico legale in sede per valutare i danni fisici?",
+    a: "Sì. Presso lo Studio di Terracina in Via Palermo 16 è presente il medico legale in sede per visitare l'infortunato, esaminare i referti del pronto soccorso e redigere una perizia precisa a tutela del pieno risarcimento.",
+  },
+  {
+    q: "Seguite sia sinistri con soli danni a cose sia lesioni lievi, gravi o mortali?",
+    a: "Sì. Assistiamo sia chi ha subito un sinistro con soli danni materiali o lesioni lievi, sia i casi più complessi con lesioni gravi, invalidità permanente o sinistri mortali, affiancando i familiari in ogni sede civile e penale.",
+  },
+  {
+    q: "Vi occupate anche dell'ambito penale come sequestro del mezzo, lesioni o sospensione patente?",
+    a: "Sì. A differenza delle semplici agenzie di infortunistica, uno Studio Legale garantisce tutela completa sia in ambito civile (risarcimento danni materiali e fisici) sia in ambito penale per sequestro del veicolo, lesioni stradali, sospensione della patente e costituzione di parte civile.",
+  },
+];
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": `${siteUrl}/`,
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Aree di Attività",
+      "item": `${siteUrl}/#servizi`,
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Infortunistica Stradale Terracina",
+      "item": pageUrl,
+    },
+  ],
+};
+
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": `${pageUrl}#service`,
+  "name": "Infortunistica Stradale a Terracina — Assistenza Legale Gratuita",
+  "serviceType":
+    "Infortunistica Stradale, Risarcimento Danni Civile e Difesa Penale Stradale",
+  "description": pageDescription,
+  "url": pageUrl,
+  "provider": {
+    "@id": `${siteUrl}/#attorney`,
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Terracina" },
+    { "@type": "City", "name": "Sabaudia" },
+    { "@type": "City", "name": "San Felice Circeo" },
+    { "@type": "City", "name": "Pontinia" },
+    { "@type": "City", "name": "Fondi" },
+    { "@type": "City", "name": "Monte San Biagio" },
+    { "@type": "City", "name": "Sperlonga" },
+    { "@type": "City", "name": "Sonnino" },
+    { "@type": "City", "name": "Latina" },
+    { "@type": "AdministrativeArea", "name": "Provincia di Latina" },
+    { "@type": "City", "name": "Roma" },
+  ],
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceLocation": {
+      "@type": "Place",
+      "name": "Studio Legale Anna Fusco — Medico Legale in Sede",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Via Palermo 16",
+        "addressLocality": "Terracina",
+        "addressRegion": "LT",
+        "postalCode": "04019",
+        "addressCountry": "IT",
+      },
+    },
+    "servicePhone": {
+      "@type": "ContactPoint",
+      "telephone": "+39 329 124 6316",
+      "contactType": "customer service",
+      "availableLanguage": "Italian",
+    },
+  },
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.a,
+    },
+  })),
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  keywords={pageKeywords}
+  extraJsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+>
+  <Navbar />
+
+  <main>
+    <!-- Hero editoriale con foto luminosa e gradiente neutro -->
+    <section class="relative bg-charcoal text-white pt-28 pb-16 sm:pt-32 sm:pb-20 md:pt-36 md:pb-24 overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img
+          src="/images/infortunistica-hero.webp"
+          alt="Studio Legale Anna Fusco — Infortunistica Stradale a Terracina"
+          width="1376"
+          height="768"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="w-full h-full object-cover object-center opacity-90"
+        />
+        <div class="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-black/20"></div>
+        <div class="absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-black/25"></div>
+      </div>
+
+      <div class="relative z-10 container mx-auto px-5 sm:px-6 max-w-5xl">
+        <nav aria-label="Breadcrumb" class="mb-5 text-[11px] uppercase tracking-widest text-cream/70 flex flex-wrap items-center gap-2">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/#servizi" class="hover:text-white transition-colors">Aree di Attività</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-rosewood-light font-semibold">Infortunistica Stradale</span>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-2 mb-6">
+          <span class="inline-flex items-center gap-1.5 bg-white/10 border border-white/20 text-cream text-[10px] font-bold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full backdrop-blur-xs">
+            <ShieldCheck class="w-3.5 h-3.5 text-rosewood-light" />
+            <span>Nessun Anticipo</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-charcoal/70 border border-white/25 text-white text-[10px] font-bold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full backdrop-blur-xs">
+            <span>Pagamento a Risultato</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-white/10 border border-white/20 text-cream text-[10px] font-bold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full backdrop-blur-xs">
+            <span>Medico Legale in Sede</span>
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-serif tracking-tight leading-[1.06] text-white mb-6 max-w-4xl drop-shadow-xs">
+          Infortunistica Stradale <br />
+          <span class="italic font-light text-white/90 text-xl sm:text-3xl md:text-4xl block mt-1.5 md:mt-2.5">
+            Assistenza Legale Gratuita a Terracina
+          </span>
+        </h1>
+
+        <p class="text-base sm:text-lg md:text-xl text-cream/95 font-light leading-relaxed max-w-3xl mb-8">
+          Assistenza legale gratuita: <strong class="font-semibold text-white">nessun anticipo</strong>, pagamento in percentuale <strong class="font-semibold text-white">solo a risultato ottenuto</strong>, <strong class="font-semibold text-white">medico legale in sede</strong>, tutela <strong class="font-semibold text-white">civile e penale</strong> per sinistri stradali con solo danni a cose e/o lesioni lievi, gravi e mortali.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3.5 sm:gap-4 mb-8">
+          <button
+            type="button"
+            data-open-chat
+            data-chat-msg="Salve Avvocato Fusco, vorrei richiedere assistenza legale gratuita per un incidente stradale."
+            class="cursor-pointer inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-white text-charcoal border border-white/90 font-bold rounded-full shadow-xl hover:bg-cream hover:-translate-y-0.5 hover:shadow-2xl transition-all duration-300 text-xs uppercase tracking-[0.18em] min-h-12"
+          >
+            <span>Richiedi Assistenza Gratuita</span>
+            <ArrowRight class="w-4 h-4 text-rosewood" />
+          </button>
+
+          <a
+            href="tel:+393291246316"
+            class="inline-flex items-center justify-center gap-2.5 px-8 py-4 border border-white/45 hover:border-white text-white rounded-full bg-white/10 hover:bg-white hover:text-charcoal backdrop-blur-xs transition-all duration-300 text-xs uppercase tracking-[0.18em] font-semibold min-h-12"
+          >
+            <Phone class="w-4 h-4 text-rosewood-light" />
+            <span>Chiama Ora: +39 329 124 6316</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-cream/85 font-light">
+          <span class="inline-flex items-center gap-2">
+            <MapPin class="w-3.5 h-3.5 text-rosewood-light" />
+            Via Palermo 16, Terracina (LT)
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <Scale class="w-3.5 h-3.5 text-rosewood-light" />
+            Avv. Anna Fusco — Ordine degli Avvocati di Roma N. A36343
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- I 4 Pilastri del Servizio -->
+    <section class="py-16 md:py-20 bg-cream">
+      <div class="container mx-auto px-5 sm:px-6 max-w-5xl">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-rosewood text-[10px] font-bold uppercase tracking-[0.35em] block mb-2">
+            Perché Rivolgersi allo Studio
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-serif text-charcoal tracking-tight">
+            Tutela Completa Senza Anticipo di Spese
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {pilastri.map((item) => (
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-rosewood-light/20 shadow-xs">
+              <span class="text-rosewood font-serif italic text-xl block mb-2">
+                {item.num}.
+              </span>
+              <h3 class="text-xl font-serif text-charcoal font-semibold mb-2.5">
+                {item.titolo}
+              </h3>
+              <p class="text-sm text-charcoal/75 font-light leading-relaxed m-0">
+                {item.testo}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Doppia Tutela: Ambito Civile e Ambito Penale -->
+    <section class="py-16 md:py-20 bg-white border-t border-rosewood-light/15">
+      <div class="container mx-auto px-5 sm:px-6 max-w-5xl">
+        <div class="max-w-3xl mb-10">
+          <span class="text-rosewood text-[10px] font-bold uppercase tracking-[0.35em] block mb-2">
+            Un Unico Referente Legale
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-serif text-charcoal tracking-tight mb-3">
+            Assistenza Legale in Ambito Civile e in Ambito Penale
+          </h2>
+          <p class="text-sm sm:text-base text-charcoal/75 font-light leading-relaxed m-0">
+            Un incidente stradale può avere conseguenze sia risarcitorie che penali. Affidarsi direttamente a un Avvocato consente di gestire ogni profilo in modo coordinato, senza deleghe a intermediari non legali.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          <!-- Box Ambito Civile -->
+          <div class="bg-[#fcfbf9] p-6 sm:p-8 rounded-3xl border border-rosewood-light/25 flex flex-col">
+            <span class="inline-block w-fit text-[10px] font-bold uppercase tracking-[0.25em] text-rosewood bg-rosewood/10 px-3.5 py-1 rounded-full mb-4">
+              Ambito Civile
+            </span>
+            <h3 class="text-2xl font-serif text-charcoal mb-4">
+              Risarcimento Danni a Cose e Lesioni
+            </h3>
+            <ul class="space-y-3.5 flex-grow">
+              {tutelaCivile.map((punto) => (
+                <li class="flex items-start gap-3">
+                  <CheckCircle2 class="w-5 h-5 text-rosewood shrink-0 mt-0.5" />
+                  <span class="text-sm text-charcoal/85 leading-snug">{punto}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Box Ambito Penale -->
+          <div class="bg-charcoal text-cream p-6 sm:p-8 rounded-3xl flex flex-col">
+            <span class="inline-block w-fit text-[10px] font-bold uppercase tracking-[0.25em] text-rosewood-light bg-white/10 px-3.5 py-1 rounded-full mb-4">
+              Ambito Penale
+            </span>
+            <h3 class="text-2xl font-serif text-white mb-4">
+              Sequestro Mezzo, Lesioni e Patente
+            </h3>
+            <ul class="space-y-3.5 flex-grow">
+              {tutelaPenale.map((punto) => (
+                <li class="flex items-start gap-3">
+                  <CheckCircle2 class="w-5 h-5 text-rosewood-light shrink-0 mt-0.5" />
+                  <span class="text-sm text-cream/90 leading-snug">{punto}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Medico Legale in Sede + Territorio con foto editoriale -->
+        <div class="mt-10 bg-cream border border-rosewood-light/25 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-5 relative min-h-60 bg-charcoal">
+            <img
+              src="/images/medico-legale-in-sede.webp"
+              alt="Consulenza con medico legale in sede presso lo Studio Legale Anna Fusco"
+              width="1200"
+              height="896"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover"
+            />
+          </div>
+
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
+            <div>
+              <div class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.28em] text-rosewood mb-2">
+                <Landmark class="w-4 h-4" />
+                <span>Sede e Comprensorio Pontino</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-serif text-charcoal mb-2.5">
+                Medico Legale in Sede e Assistenza sul Territorio
+              </h3>
+              <p class="text-xs sm:text-sm text-charcoal/75 font-light leading-relaxed mb-0">
+                Riceviamo su appuntamento in Via Palermo 16 per visite medico-legali e valutazioni risarcitorie, assistendo clienti di Terracina e del comprensorio pontino (Sabaudia, San Felice Circeo, Pontinia, Fondi e Latina) e patrocinando presso i Fori di Latina e Roma.
+              </p>
+            </div>
+
+            <div>
+              <button
+                type="button"
+                data-open-chat
+                data-chat-msg="Salve Avvocato Fusco, vorrei fissare un appuntamento con il medico legale in sede per un sinistro stradale."
+                class="cursor-pointer inline-flex items-center gap-2 bg-charcoal border-2 border-charcoal text-white px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-charcoal transition-all duration-300 shadow-sm min-h-12"
+              >
+                <span>Prenota Incontro in Sede</span>
+                <ArrowRight class="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16 md:py-20 bg-cream border-t border-rosewood-light/15" aria-labelledby="landing-faq-heading">
+      <div class="container mx-auto px-5 sm:px-6 max-w-4xl">
+        <div class="text-center mb-10">
+          <div class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-rosewood bg-rosewood/10 px-4 py-1.5 rounded-full mb-3">
+            <HelpCircle class="w-3.5 h-3.5" />
+            <span>Domande Frequenti</span>
+          </div>
+          <h2 id="landing-faq-heading" class="text-2xl sm:text-4xl font-serif text-charcoal tracking-tight">
+            Chiarimenti sull'Infortunistica Stradale
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          {faqs.map((faq) => (
+            <details class="group bg-white border border-rosewood-light/25 rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:border-rosewood/50 hover:shadow-sm">
+              <summary class="flex justify-between items-center cursor-pointer list-none select-none font-serif text-base sm:text-lg text-charcoal group-open:text-rosewood font-medium">
+                <span class="pr-4">{faq.q}</span>
+                <span class="shrink-0 w-8 h-8 rounded-full bg-cream border border-rosewood-light/30 flex items-center justify-center text-charcoal/70 group-open:rotate-180 group-open:bg-rosewood group-open:text-white transition-transform duration-300">
+                  <ChevronDown class="w-4 h-4" />
+                </span>
+              </summary>
+              <div class="mt-4 pt-4 border-t border-rosewood-light/15 text-charcoal/80 text-xs sm:text-sm md:text-[15px] font-light leading-relaxed">
+                <p class="m-0">{faq.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Finale -->
+    <section class="py-16 md:py-20 bg-[#f8f6f2] border-t border-rosewood-light/20">
+      <div class="container mx-auto px-5 sm:px-6 max-w-3xl text-center">
+        <div class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-rosewood bg-rosewood/10 px-4 py-1.5 rounded-full mb-4">
+          <Lock class="w-3 h-3" />
+          <span>Prima Valutazione Riservata</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-serif text-charcoal mb-4">
+          Raccontaci il Tuo Sinistro Senza Impegno
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/75 font-light leading-relaxed max-w-xl mx-auto mb-8">
+          Prima di accettare qualsiasi proposta dell'assicurazione o firmare quietanze, verifica con il nostro Studio e il medico legale in sede il reale valore del tuo risarcimento.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8">
+          <button
+            type="button"
+            data-open-chat
+            data-chat-msg="Salve Avvocato Fusco, vorrei sottoporle il mio incidente stradale per una valutazione gratuita."
+            class="cursor-pointer inline-flex items-center justify-center gap-2.5 bg-charcoal border-2 border-charcoal text-white px-8 py-4 rounded-full font-bold uppercase tracking-[0.16em] text-xs hover:bg-white hover:text-charcoal transition-all duration-300 shadow-md hover:shadow-xl min-h-12 w-full sm:w-auto"
+          >
+            <span>Scrivici in Chat Riservata</span>
+            <ArrowRight class="w-4 h-4" />
+          </button>
+
+          <a
+            href="tel:+393291246316"
+            class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-charcoal/25 bg-white text-charcoal hover:bg-charcoal hover:text-white hover:border-charcoal font-bold uppercase tracking-[0.16em] text-xs transition-all duration-300 min-h-12 w-full sm:w-auto"
+          >
+            <Phone class="w-4 h-4 text-rosewood" />
+            <span>+39 329 124 6316</span>
+          </a>
+        </div>
+
+        <div class="inline-flex items-center gap-2 text-xs text-charcoal/70 bg-white px-4 py-2.5 rounded-xl border border-rosewood-light/20">
+          <ShieldAlert class="w-4 h-4 text-rosewood shrink-0" />
+          <span>Assistenza legale gratuita • Pagamento in percentuale solo a risultato ottenuto • Segreto professionale</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
