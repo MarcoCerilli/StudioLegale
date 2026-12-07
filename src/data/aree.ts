@@ -20,6 +20,7 @@ export interface AreaLegale {
   slug: string;
   iconKey: AreaIconKey;
   title: string;
+  heroImage: string;
   tag?: string;
   shortDesc: string;
   focus: string;
@@ -41,6 +42,7 @@ export const areeLegali: AreaLegale[] = [
     slug: "diritto-civile-e-famiglia",
     iconKey: "civile",
     title: "Diritto Civile e Famiglia",
+    heroImage: "/images/aree/area-diritto-civile.webp",
     shortDesc:
       "Assistenza giudiziale e stragiudiziale a Terracina e presso il Tribunale di Latina: gestione sensibile di separazioni, divorzi, affidamento dei minori, successioni e contratti.",
     focus: "Tutela della persona, separazioni e accordi familiari nel Foro di Latina.",
@@ -106,6 +108,7 @@ export const areeLegali: AreaLegale[] = [
     slug: "diritto-penale",
     iconKey: "penale",
     title: "Diritto Penale",
+    heroImage: "/images/aree/area-diritto-penale.webp",
     shortDesc:
       "Difesa tecnica rigorosa in ogni grado del giudizio dinanzi al Tribunale di Latina, alla Corte d'Appello di Roma e agli uffici giudiziari del Lazio, a tutela dei diritti dell'indagato e della persona offesa.",
     focus: "Difesa processuale e indagini difensive dinanzi a Tribunale e Procura.",
@@ -171,6 +174,7 @@ export const areeLegali: AreaLegale[] = [
     slug: "risarcimento-danni",
     iconKey: "risarcimento",
     title: "Risarcimento e Infortunistica",
+    heroImage: "/images/aree/area-risarcimento-danni.webp",
     tag: "A Risultato",
     shortDesc:
       "Gestione completa dei risarcimenti per incidenti stradali (con attenzione alla viabilità locale e all'asse SS 148 Pontina), infortuni sul lavoro e casi di malasanità a Terracina e provincia.",
@@ -237,6 +241,7 @@ export const areeLegali: AreaLegale[] = [
     slug: "diritto-del-lavoro",
     iconKey: "lavoro",
     title: "Diritto del Lavoro",
+    heroImage: "/images/aree/area-diritto-del-lavoro.webp",
     shortDesc:
       "Tutela dei lavoratori, professionisti e imprese del territorio di Terracina e Latina in materia di licenziamenti, differenze retributive, recupero crediti e vertenze contrattuali.",
     focus: "Vertenze lavorative e accordi conciliativi nel territorio pontino.",
@@ -302,6 +307,7 @@ export const areeLegali: AreaLegale[] = [
     slug: "immigrazione",
     iconKey: "immigrazione",
     title: "Immigrazione",
+    heroImage: "/images/aree/area-immigrazione.webp",
     tag: "Verifica Requisiti",
     shortDesc:
       "Assistenza legale per l'ottenimento e il rinnovo di permessi di soggiorno, cittadinanza italiana e ricongiungimenti familiari per la comunità di Terracina e dell'agro pontino.",
@@ -368,6 +374,7 @@ export const areeLegali: AreaLegale[] = [
     slug: "diritto-amministrativo",
     iconKey: "amministrativo",
     title: "Diritto Amministrativo",
+    heroImage: "/images/aree/area-diritto-amministrativo.webp",
     shortDesc:
       "Rapporti con la Pubblica Amministrazione e gestione dei ricorsi dinanzi al TAR del Lazio (Sezione Distaccata di Latina e Roma) in materia edilizia, urbanistica, appalti e demanio.",
     focus: "Protezione del cittadino e dell'impresa nei ricorsi al TAR.",
