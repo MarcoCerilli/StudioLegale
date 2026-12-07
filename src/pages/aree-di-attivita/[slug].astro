@@ -105,58 +105,79 @@ const faqJsonLd = {
 
   <main>
     <!-- Hero della pagina tematica -->
-    <section class="relative bg-sepia-dark text-cream pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden">
-      <div class="absolute inset-0 bg-linear-to-br from-charcoal/55 via-sepia-dark to-rosewood/20 pointer-events-none"></div>
-
+    <section class="relative bg-linear-to-b from-white via-cream/70 to-cream text-charcoal pt-24 pb-10 sm:pt-28 sm:pb-12 md:pt-32 md:pb-14 border-b border-sepia-dark/10 overflow-hidden">
       <div class="relative z-10 container mx-auto px-6 max-w-5xl">
-        <nav aria-label="Breadcrumb" class="mb-6 text-[11px] uppercase tracking-widest text-cream/70 flex flex-wrap items-center gap-2">
-          <a href="/" class="hover:text-white transition-colors">Home</a>
-          <span aria-hidden="true">/</span>
-          <a href="/#servizi" class="hover:text-white transition-colors">Aree di Attività</a>
-          <span aria-hidden="true">/</span>
-          <span class="text-rosewood-light font-semibold">{area.title}</span>
-        </nav>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7">
+            <nav aria-label="Breadcrumb" class="mb-4 text-[11px] uppercase tracking-widest text-charcoal/70 flex flex-wrap items-center gap-2">
+              <a href="/" class="hover:text-rosewood transition-colors">Home</a>
+              <span aria-hidden="true">/</span>
+              <a href="/#servizi" class="hover:text-rosewood transition-colors">Aree di Attività</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-rosewood font-semibold">{area.title}</span>
+            </nav>
 
-        <div class="flex flex-wrap items-center gap-3 mb-4">
-          <span class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.28em] text-rosewood-light">
-            <Scale class="w-3.5 h-3.5" />
-            <span>Studio Legale Avv. Anna Fusco • Via Palermo 16, Terracina</span>
-          </span>
-          {area.tag && (
-            <span class="bg-rosewood text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
-              {area.tag}
-            </span>
-          )}
-        </div>
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <span class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.24em] text-rosewood">
+                <Scale class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Studio Legale Avv. Anna Fusco • Terracina</span>
+              </span>
+              {area.tag && (
+                <span class="bg-rosewood text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                  {area.tag}
+                </span>
+              )}
+            </div>
 
-        <h1 class="text-3xl sm:text-4xl md:text-6xl font-serif tracking-tight leading-tight text-white mb-6">
-          {area.h1}
-        </h1>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-serif tracking-tight leading-tight text-charcoal mb-4">
+              {area.h1}
+            </h1>
 
-        <div class="space-y-4 text-sm sm:text-base md:text-lg text-cream/90 font-light leading-relaxed max-w-3xl mb-8">
-          {area.intro.map((paragrafo) => (
-            <p>{paragrafo}</p>
-          ))}
-        </div>
+            <div class="space-y-3 text-sm sm:text-base text-charcoal/85 font-normal leading-relaxed mb-6">
+              {area.intro.map((paragrafo) => (
+                <p>{paragrafo}</p>
+              ))}
+            </div>
 
-        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
-          <button
-            type="button"
-            data-open-chat
-            data-chat-msg={area.chatPrompt}
-            class="cursor-pointer inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-white text-rosewood font-bold rounded-full shadow-lg hover:bg-rosewood hover:text-white transition-all duration-300 text-xs uppercase tracking-[0.18em] min-h-12"
-          >
-            <span>Richiedi Consulenza</span>
-            <ArrowRight class="w-4 h-4" />
-          </button>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button
+                type="button"
+                data-open-chat
+                data-chat-msg={area.chatPrompt}
+                class="cursor-pointer inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-rosewood text-white font-bold rounded-full shadow-md hover:bg-sepia-dark transition-all duration-300 text-xs uppercase tracking-[0.18em] min-h-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rosewood"
+              >
+                <span>Richiedi Consulenza</span>
+                <ArrowRight class="w-4 h-4" aria-hidden="true" />
+              </button>
 
-          <a
-            href="tel:+393291246316"
-            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 border border-white/40 hover:border-white text-white rounded-full bg-white/5 hover:bg-white/15 transition-all duration-300 text-xs uppercase tracking-[0.18em] font-semibold min-h-12"
-          >
-            <Phone class="w-4 h-4 text-rosewood-light" />
-            <span>+39 329 124 6316</span>
-          </a>
+              <a
+                href="tel:+393291246316"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 border border-sepia-dark/25 bg-white text-charcoal hover:border-rosewood hover:text-rosewood rounded-full transition-all duration-300 text-xs uppercase tracking-[0.18em] font-semibold min-h-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rosewood"
+              >
+                <Phone class="w-4 h-4 text-rosewood" aria-hidden="true" />
+                <span>+39 329 124 6316</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <figure class="rounded-2xl overflow-hidden border border-sepia-dark/10 bg-white shadow-md">
+              <img
+                src="/images/profilo.webp"
+                alt={`${area.title} — Studio Legale Avvocato Anna Fusco a Terracina`}
+                width="1024"
+                height="1536"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="w-full aspect-[4/3] object-cover object-top"
+              />
+              <figcaption class="bg-white px-4 py-3 border-t border-sepia-dark/10 flex items-center justify-between gap-2 text-xs text-charcoal/80">
+                <span class="font-semibold text-charcoal">Avv. Anna Fusco · Ordine Avvocati di Roma</span>
+                <span class="text-charcoal/65 shrink-0">Via Palermo 16, Terracina (LT)</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
