@@ -27,6 +27,7 @@ export interface AreaLegale {
   featured?: boolean;
   iconKey: AreaIconKey;
   title: string;
+  heroImage?: string;
   tag?: string;
   secondary?: boolean;
   shortDesc: string;
@@ -119,6 +120,7 @@ export const areeLegali: AreaLegale[] = [
     slug: "diritto-civile",
     iconKey: "civile",
     title: "Diritto Civile",
+    heroImage: "/images/aree/area-diritto-civile.webp",
     shortDesc:
       "Consulenza e contenzioso civile: contratti, proprietà, diritti reali, locazioni, sfratti, successioni ed eredità.",
     focus: "Contrattualistica, proprietà, locazioni e successioni a Terracina.",
@@ -183,6 +185,7 @@ export const areeLegali: AreaLegale[] = [
     slug: "diritto-di-famiglia",
     iconKey: "famiglia",
     title: "Diritto di Famiglia",
+    heroImage: "/images/aree/area-diritto-di-famiglia.webp",
     shortDesc:
       "Assistenza sensibile e riservata per separazioni e divorzi consensuali o giudiziali, affidamento dei minori, assegno di mantenimento e amministrazione di sostegno.",
     focus: "Separazioni, divorzi e tutela dei minori nel Foro di Latina.",
@@ -247,6 +250,7 @@ export const areeLegali: AreaLegale[] = [
     slug: "diritto-penale",
     iconKey: "penale",
     title: "Diritto Penale",
+    heroImage: "/images/aree/area-diritto-penale.webp",
     shortDesc:
       "Difesa tecnica rigorosa in ogni grado del giudizio dinanzi al Tribunale di Latina, alla Corte d'Appello di Roma e agli uffici giudiziari del Lazio, a tutela di indagati e persone offese.",
     focus: "Difesa processuale e indagini difensive dinanzi a Tribunale e Procura.",
@@ -312,6 +316,7 @@ export const areeLegali: AreaLegale[] = [
     slug: "risarcimento-danni",
     iconKey: "risarcimento",
     title: "Risarcimento Danni",
+    heroImage: "/images/aree/area-risarcimento-danni.webp",
     tag: "Valutazione Gratuita",
     shortDesc:
       "Tutela risarcitoria per responsabilità medica, errori sanitari e malasanità, con il supporto del medico legale in sede.",
@@ -378,6 +383,7 @@ export const areeLegali: AreaLegale[] = [
     slug: "recupero-crediti",
     iconKey: "crediti",
     title: "Recupero Crediti",
+    heroImage: "/images/aree/area-recupero-crediti.webp",
     shortDesc:
       "Recupero crediti rapido per privati, professionisti, condomini e aziende: messe in mora, decreti ingiuntivi, precetti e pignoramenti.",
     focus: "Tutela concreta del credito: decreti ingiuntivi e procedure esecutive.",
@@ -443,6 +449,7 @@ export const areeLegali: AreaLegale[] = [
     slug: "diritto-tributario",
     iconKey: "tributario",
     title: "Diritto Tributario",
+    heroImage: "/images/aree/area-diritto-tributario.webp",
     shortDesc:
       "Difesa del contribuente e delle imprese contro cartelle esattoriali, avvisi di accertamento, fermi amministrativi, ipoteche e contenzioso tributario.",
     focus: "Tutela contro cartelle esattoriali, accertamenti e ricorsi tributari.",
@@ -508,6 +515,7 @@ export const areeLegali: AreaLegale[] = [
     slug: "diritto-amministrativo",
     iconKey: "amministrativo",
     title: "Diritto Amministrativo",
+    heroImage: "/images/aree/area-diritto-amministrativo.webp",
     shortDesc:
       "Rapporti con la Pubblica Amministrazione e gestione dei ricorsi dinanzi al TAR del Lazio (Sezione Staccata di Latina e Roma) in materia edilizia, urbanistica, appalti e demanio.",
     focus: "Protezione del cittadino e dell'impresa nei ricorsi al TAR.",
@@ -573,6 +581,7 @@ export const areeLegali: AreaLegale[] = [
     slug: "diritto-condominiale",
     iconKey: "condominio",
     title: "Diritto Condominiale",
+    heroImage: "/images/aree/area-diritto-condominiale.webp",
     shortDesc:
       "Assistenza specialistica per condòmini e amministratori: impugnazione delibere assembleari, morosità condominiali, parti comuni, infiltrazioni e tabelle millesimali.",
     focus: "Impugnazione delibere, parti comuni e recupero quote condominiali.",
@@ -638,6 +647,7 @@ export const areeLegali: AreaLegale[] = [
     slug: "diritto-societario",
     iconKey: "societario",
     title: "Diritto Societario",
+    heroImage: "/images/aree/area-diritto-societario.webp",
     shortDesc:
       "Consulenza legale per imprese, soci e amministratori: contratti commerciali, governance societaria, patti parasociali e controversie tra soci.",
     focus: "Assistenza legale per imprese, soci, contratti e governance aziendale.",
@@ -703,6 +713,7 @@ export const areeLegali: AreaLegale[] = [
     slug: "immigrazione",
     iconKey: "immigrazione",
     title: "Immigrazione",
+    heroImage: "/images/aree/area-immigrazione.webp",
     tag: "Su Valutazione",
     secondary: true,
     shortDesc:
