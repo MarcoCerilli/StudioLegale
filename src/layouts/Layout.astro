@@ -2,23 +2,27 @@
 import '../styles/global.css';
 import WhatsAppWidget from '../components/WhatsAppWidget.astro';
 import NavFooter from '../components/NavFooter.astro';
-import { areeLegali } from '../data/aree';
+import { areePrioritarie, getAreaHref } from '../data/aree';
 
 interface Props {
   title: string;
   description: string;
   keywords?: string;
+  robots?: string;
+  hideNavFooter?: boolean;
   includeHomeSchemas?: boolean;
   extraJsonLd?: Record<string, unknown>[];
 }
 
 const defaultKeywords =
-  "avvocato terracina, avvocato a terracina, studio legale terracina, avvocato anna fusco, avvocato penalista terracina, avvocato divorzista terracina, diritto di famiglia terracina, infortunistica stradale terracina, risarcimento danni terracina, avvocato del lavoro terracina, studio legale latina, avvocato latina, avvocato roma";
+  "avvocato terracina, avvocato a terracina, studio legale terracina, avvocato anna fusco, infortunistica stradale terracina, avvocato penalista terracina, avvocato divorzista terracina, diritto di famiglia terracina, risarcimento danni terracina, recupero crediti terracina, avvocato tributarista terracina, diritto condominiale terracina, diritto societario terracina, diritto amministrativo terracina";
 
 const {
   title,
   description,
   keywords = defaultKeywords,
+  robots,
+  hideNavFooter = false,
   includeHomeSchemas = false,
   extraJsonLd = [],
 } = Astro.props;
@@ -46,11 +50,11 @@ const attorneyJsonLd = {
   "@context": "https://schema.org",
   "@type": ["Attorney", "LegalService"],
   "@id": `${siteUrl}/#attorney`,
-  "name": "Studio Legale Avvocato Anna Fusco - Terracina",
+  "name": "Studio Legale Anna Fusco - Avvocato Terracina",
   "alternateName": [
+    "Studio Legale Terracina - Avv. Anna Fusco",
     "Avvocato Terracina - Anna Fusco",
     "Studio Legale Fusco Terracina",
-    "Avvocato Anna Fusco Terracina",
   ],
   "description": description,
   "image": [ogImageUrl, logoUrl],
@@ -85,10 +89,13 @@ const attorneyJsonLd = {
   ],
   "areaServed": [
     { "@type": "City", "name": "Terracina" },
-    { "@type": "City", "name": "San Felice Circeo" },
     { "@type": "City", "name": "Sabaudia" },
-    { "@type": "City", "name": "Fondi" },
+    { "@type": "City", "name": "San Felice Circeo" },
     { "@type": "City", "name": "Pontinia" },
+    { "@type": "City", "name": "Fondi" },
+    { "@type": "City", "name": "Monte San Biagio" },
+    { "@type": "City", "name": "Sperlonga" },
+    { "@type": "City", "name": "Sonnino" },
     { "@type": "City", "name": "Latina" },
     { "@type": "AdministrativeArea", "name": "Provincia di Latina" },
     { "@type": "City", "name": "Roma" },
@@ -99,7 +106,7 @@ const attorneyJsonLd = {
     "name": "Anna Fusco",
     "jobTitle": "Avvocato",
     "description":
-      "Avvocato iscritta all'Ordine degli Avvocati di Roma (Tessera N. A36343), con studio a Terracina. Oltre 15 anni di esperienza in diritto civile, penale, famiglia e lavoro.",
+      "Avvocato iscritta all'Ordine degli Avvocati di Roma (Tessera N. A36343), con studio a Terracina. Oltre 15 anni di esperienza in diritto civile, penale, famiglia, infortunistica stradale e amministrativo.",
     "memberOf": {
       "@type": "Organization",
       "name": "Ordine degli Avvocati di Roma",
@@ -111,26 +118,29 @@ const attorneyJsonLd = {
     },
   },
   "knowsAbout": [
+    "Infortunistica Stradale",
     "Diritto Civile",
-    "Diritto Penale",
     "Diritto di Famiglia",
     "Separazioni e Divorzi",
+    "Diritto Penale",
     "Risarcimento Danni",
-    "Infortunistica Stradale",
-    "Diritto del Lavoro",
-    "Immigrazione e Cittadinanza",
+    "Responsabilità Medica",
+    "Recupero Crediti",
+    "Diritto Tributario",
     "Diritto Amministrativo",
+    "Diritto Condominiale",
+    "Diritto Societario",
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Aree di Attività Legale a Terracina",
-    "itemListElement": areeLegali.map((area) => ({
+    "itemListElement": areePrioritarie.map((area) => ({
       "@type": "Offer",
       "itemOffered": {
         "@type": "LegalService",
         "name": `${area.title} — Avvocato a Terracina`,
         "serviceType": area.serviceType,
-        "url": `${siteUrl}/aree-di-attivita/${area.slug}/`,
+        "url": `${siteUrl}${getAreaHref(area)}`,
         "description": area.shortDesc,
       },
     })),
@@ -156,7 +166,7 @@ const faqJsonLd = {
       "acceptedAnswer": {
         "@type": "Answer",
         "text":
-          "Lo Studio Legale dell'Avvocato Anna Fusco a Terracina offre assistenza in Diritto Civile e di Famiglia (separazioni, divorzi, successioni), Diritto Penale, Risarcimento Danni e Infortunistica Stradale, Diritto del Lavoro, Immigrazione e Diritto Amministrativo.",
+          "Lo Studio Legale dell'Avvocato Anna Fusco a Terracina offre assistenza in Infortunistica Stradale, Diritto Civile, Diritto di Famiglia, Diritto Penale, Risarcimento Danni, Recupero Crediti, Diritto Tributario, Diritto Amministrativo, Diritto Condominiale e Diritto Societario.",
       },
     },
     {
@@ -183,7 +193,7 @@ const faqJsonLd = {
       "acceptedAnswer": {
         "@type": "Answer",
         "text":
-          "Per i sinistri stradali, infortuni e casi di responsabilità medica, lo studio opera con una valutazione preliminare gratuita del caso e formula a risultato, senza anticipo di spese legali per l'assistito e con il supporto di medici legali convenzionati.",
+          "Per i sinistri stradali (lievi, gravi e mortali) lo Studio offre assistenza legale gratuita con pagamento in percentuale al risultato, medico legale in sede a Terracina e tutela sia civile che penale.",
       },
     },
   ],
@@ -223,6 +233,7 @@ const jsonLdList: Record<string, unknown>[] = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
+    {robots && <meta name="robots" content={robots} />}
     <link rel="canonical" href={canonicalUrl} />
     <meta name="geo.region" content="IT-LT" />
     <meta name="geo.placename" content="Terracina" />
@@ -235,7 +246,7 @@ const jsonLdList: Record<string, unknown>[] = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:site_name" content="Studio Legale Fusco - Avvocato Terracina" />
+    <meta property="og:site_name" content="Studio Legale Anna Fusco - Avvocato Terracina" />
     <meta property="og:locale" content="it_IT" />
 
     <!-- Twitter -->
@@ -259,6 +270,6 @@ const jsonLdList: Record<string, unknown>[] = [
     <slot />
 
     <WhatsAppWidget />
-    <NavFooter />
+    {!hideNavFooter && <NavFooter />}
   </body>
 </html>

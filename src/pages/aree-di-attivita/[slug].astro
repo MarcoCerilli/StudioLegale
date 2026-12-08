@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Contact from "../../components/Contact.astro";
 import Footer from "../../components/Footer.astro";
-import { areeLegali, type AreaLegale } from "../../data/aree";
+import { areeLegali, areePrioritarie, getAreaHref, type AreaLegale } from "../../data/aree";
 import {
   ArrowLeft,
   ArrowRight,
@@ -18,10 +18,12 @@ import {
 } from "@lucide/astro";
 
 export function getStaticPaths() {
-  return areeLegali.map((area) => ({
-    params: { slug: area.slug },
-    props: { area },
-  }));
+  return areeLegali
+    .filter((area) => !area.customHref)
+    .map((area) => ({
+      params: { slug: area.slug },
+      props: { area },
+    }));
 }
 
 interface Props {
@@ -32,7 +34,7 @@ const { area } = Astro.props;
 
 const siteUrl = "https://www.avvocatoannafusco.it";
 const pageUrl = `${siteUrl}/aree-di-attivita/${area.slug}/`;
-const otherAreas = areeLegali.filter((item) => item.slug !== area.slug);
+const otherAreas = areePrioritarie.filter((item) => item.slug !== area.slug);
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -99,7 +101,8 @@ const faqJsonLd = {
   title={area.seoTitle}
   description={area.seoDescription}
   keywords={area.keywords}
-  extraJsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+  robots={area.secondary ? "noindex, follow" : undefined}
+  extraJsonLd={area.secondary ? [] : [breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
 >
   <Navbar />
 
@@ -152,10 +155,11 @@ const faqJsonLd = {
 
               <a
                 href="tel:+393291246316"
+                aria-label="Chiama ora lo Studio Legale Anna Fusco"
                 class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 border border-sepia-dark/25 bg-white text-charcoal hover:border-rosewood hover:text-rosewood rounded-full transition-all duration-300 text-xs uppercase tracking-[0.18em] font-semibold min-h-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rosewood"
               >
                 <Phone class="w-4 h-4 text-rosewood" aria-hidden="true" />
-                <span>+39 329 124 6316</span>
+                <span>Chiama Ora</span>
               </a>
             </div>
           </div>
@@ -163,7 +167,7 @@ const faqJsonLd = {
           <div class="lg:col-span-5">
             <figure class="rounded-2xl overflow-hidden border border-sepia-dark/10 bg-white shadow-md">
               <img
-                src={area.heroImage}
+                src={area.heroImage || "/images/aree/area-diritto-civile.webp"}
                 alt={`${area.title} — Studio Legale Avvocato Anna Fusco a Terracina`}
                 width="1024"
                 height="768"
@@ -236,7 +240,7 @@ const faqJsonLd = {
             Metodo Operativo
           </span>
           <h2 class="text-2xl sm:text-3xl md:text-4xl font-serif text-charcoal tracking-tight">
-            Come lavoriamo sul tuo caso a Terracina
+            Come lavoriamo sul tuo caso
           </h2>
         </div>
 
@@ -289,7 +293,7 @@ const faqJsonLd = {
             <span>Domande Frequenti</span>
           </div>
           <h2 id="area-faq-heading" class="text-2xl sm:text-3xl md:text-4xl font-serif text-charcoal tracking-tight">
-            FAQ su {area.title} a Terracina
+            Domande frequenti su {area.title}
           </h2>
         </div>
 
@@ -320,7 +324,7 @@ const faqJsonLd = {
               Esplora lo Studio
             </span>
             <h2 class="text-2xl sm:text-3xl font-serif text-charcoal">
-              Altre Aree di Attività a Terracina
+              Altre Aree di Attività
             </h2>
           </div>
 
@@ -329,14 +333,14 @@ const faqJsonLd = {
             class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-rosewood hover:text-sepia-dark transition-colors"
           >
             <ArrowLeft class="w-4 h-4" />
-            <span>Torna allo Studio Legale Avvocato a Terracina</span>
+            <span>Torna alla Home</span>
           </a>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {otherAreas.map((other) => (
             <a
-              href={`/aree-di-attivita/${other.slug}`}
+              href={getAreaHref(other)}
               class="group p-5 rounded-2xl bg-[#fcfbf9] border border-rosewood-light/20 hover:border-rosewood/40 hover:shadow-sm transition-all flex items-center justify-between gap-3"
             >
               <div>
