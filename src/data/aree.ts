@@ -123,7 +123,7 @@ export const areeLegali: AreaLegale[] = [
     heroImage: "/images/aree/area-diritto-civile.webp",
     shortDesc:
       "Consulenza e contenzioso civile: contratti, proprietà, diritti reali, locazioni, sfratti, successioni ed eredità.",
-    focus: "Contrattualistica, proprietà, locazioni e successioni a Terracina.",
+    focus: "Contrattualistica, proprietà, locazioni e successioni.",
     punti: [
       "Redazione e revisione di contratti civili e preliminari",
       "Locazioni abitative e commerciali, sfratti per morosità o finita locazione",
@@ -138,8 +138,8 @@ export const areeLegali: AreaLegale[] = [
     h1: "Avvocato Civilista a Terracina",
     serviceType: "Diritto Civile, Contratti, Locazioni e Successioni",
     intro: [
-      "Lo Studio Legale dell'Avv. Anna Fusco, con sede a Terracina in Via Palermo 16, offre assistenza giudiziale e stragiudiziale in diritto civile per privati, proprietari e professionisti di Terracina e dei comuni limitrofi (Sabaudia, San Felice Circeo, Pontinia, Fondi e Latina).",
-      "Dalla tutela preventiva nella stesura dei contratti fino alla mediazione civile e al contenzioso davanti al Giudice di Pace di Terracina, al Tribunale di Latina e alla Corte d'Appello di Roma, garantiamo rigore tecnico e chiarezza sulle reali prospettive di successo.",
+      "Lo Studio Legale dell'Avv. Anna Fusco offre assistenza giudiziale e stragiudiziale in diritto civile per privati, proprietari e professionisti sul territorio pontino e nei Fori di Latina e Roma.",
+      "Dalla tutela preventiva nella stesura dei contratti fino alla mediazione civile e al contenzioso davanti al Giudice di Pace, al Tribunale di Latina e alla Corte d'Appello di Roma, garantiamo rigore tecnico e chiarezza sulle reali prospettive di successo.",
     ],
     approccio: [
       {
@@ -170,7 +170,7 @@ export const areeLegali: AreaLegale[] = [
         a: "Sempre, soprattutto per preliminari immobiliari, locazioni commerciali o accordi economici rilevanti: una verifica preventiva evita clausole squilibrate e lunghi contenziosi successivi.",
       },
       {
-        q: "Lo Studio segue pratiche di sfratto e contenzioso sulle locazioni a Terracina?",
+        q: "Lo Studio segue pratiche di sfratto e contenzioso sulle locazioni?",
         a: "Sì. Gestiamo intimazioni di sfratto per morosità o finita locazione, recupero canoni non pagati e procedimenti di rilascio dell'immobile presso il Tribunale di Latina.",
       },
       {
@@ -203,7 +203,7 @@ export const areeLegali: AreaLegale[] = [
     h1: "Avvocato Divorzista e Diritto di Famiglia a Terracina",
     serviceType: "Diritto di Famiglia, Separazioni, Divorzi e Tutela Minori",
     intro: [
-      "Le vicende familiari richiedono equilibrio, riservatezza e competenza giuridica aggiornata. Lo Studio Legale dell'Avv. Anna Fusco, con sede a Terracina in Via Palermo 16, accompagna coniugi, genitori e famiglie di Terracina, Sabaudia, San Felice Circeo, Pontinia e Fondi nella gestione di separazioni, divorzi e tutela dei figli.",
+      "Le vicende familiari richiedono equilibrio, riservatezza e competenza giuridica aggiornata. Lo Studio Legale dell'Avv. Anna Fusco accompagna con discrezione coniugi, genitori e famiglie nella gestione di separazioni, divorzi e tutela dei figli.",
       "Privilegiamo percorsi consensuali rapidi tramite negoziazione assistita quando esiste spazio per un accordo equilibrato, e garantiamo una difesa determinata davanti al Tribunale di Latina e al Tribunale per i Minorenni di Roma nei procedimenti contenziosi.",
     ],
     approccio: [
@@ -231,7 +231,7 @@ export const areeLegali: AreaLegale[] = [
     ],
     faqs: [
       {
-        q: "Quanto tempo richiede una separazione consensuale seguita a Terracina?",
+        q: "Quanto tempo richiede una separazione consensuale?",
         a: "Con l'accordo di entrambi i coniugi, la procedura tramite negoziazione assistita o ricorso congiunto presso il Tribunale di Latina consente generalmente di definire la separazione in poche settimane o pochi mesi.",
       },
       {
@@ -269,8 +269,8 @@ export const areeLegali: AreaLegale[] = [
     h1: "Avvocato Penalista a Terracina",
     serviceType: "Diritto Penale, Difesa Indagati e Parte Civile",
     intro: [
-      "Affrontare un procedimento penale — sia in qualità di persona sottoposta alle indagini o imputato, sia come persona offesa dal reato — richiede tempestività tecnica e massima riservatezza. L'Avv. Anna Fusco, iscritta all'Ordine degli Avvocati di Roma con oltre 15 anni di esperienza forense e abilitazione anche alla difesa d'ufficio e al Tribunale per i Minorenni, assiste i propri clienti dallo studio di Terracina in Via Palermo 16.",
-      "L'intervento difensivo copre ogni fase del procedimento, dall'elezione di domicilio e dall'accesso agli atti dopo un avviso di garanzia fino al dibattimento e ai gradi di impugnazione dinanzi al Tribunale di Latina, alla Procura della Repubblica e alla Corte d'Appello di Roma, assistendo cittadini di Terracina, Sabaudia, San Felice Circeo, Pontinia, Fondi e dell'intera provincia.",
+      "Affrontare un procedimento penale — sia in qualità di persona sottoposta alle indagini o imputato, sia come persona offesa dal reato — richiede tempestività tecnica e massima riservatezza. L'Avv. Anna Fusco, iscritta all'Ordine degli Avvocati di Roma con oltre 15 anni di esperienza forense e abilitazione anche alla difesa d'ufficio e al Tribunale per i Minorenni, assiste indagati, imputati e persone offese con attenzione rigorosa a ogni dettaglio processuale.",
+      "L'intervento difensivo copre ogni fase del procedimento, dall'elezione di domicilio e dall'accesso agli atti dopo un avviso di garanzia fino al dibattimento e ai gradi di impugnazione dinanzi al Tribunale di Latina, alla Procura della Repubblica e alla Corte d'Appello di Roma, operando sull'intero territorio pontino.",
     ],
     approccio: [
       {
@@ -320,12 +320,12 @@ export const areeLegali: AreaLegale[] = [
     tag: "Valutazione Gratuita",
     shortDesc:
       "Tutela risarcitoria per responsabilità medica, errori sanitari e malasanità, con il supporto del medico legale in sede.",
-    focus: "Responsabilità Medica e Malasanità a Terracina con medico legale in sede.",
+    focus: "Responsabilità medica e malasanità con medico legale in sede.",
     punti: [
       "Responsabilità Medica: valutazione preliminare per errori sanitari e malasanità",
       "Analisi cartelle cliniche e accertamento del nesso causale",
       "Procedimenti di mediazione obbligatoria e ATP (art. 696-bis c.p.c.)",
-      "Medico legale in sede a Terracina per perizie medico-legali accurate",
+      "Medico legale in sede per perizie medico-legali accurate",
     ],
     seoTitle:
       "Avvocato Malasanità e Risarcimento Danni Terracina | Avv. Anna Fusco",
@@ -336,7 +336,7 @@ export const areeLegali: AreaLegale[] = [
     h1: "Avvocato per Risarcimento Danni e Malasanità a Terracina",
     serviceType: "Risarcimento Danni e Responsabilità Medica (Malasanità)",
     intro: [
-      "Ottenere un risarcimento equo in caso di malasanità o errore sanitario richiede una rigorosa ricostruzione del nesso causale e una quantificazione medico-legale precisa. Lo Studio Legale Avv. Anna Fusco assiste i pazienti danneggiati e i loro familiari dalla sede di Terracina in Via Palermo 16, coprendo anche Sabaudia, San Felice Circeo, Pontinia, Fondi e l'intera provincia di Latina.",
+      "Ottenere un risarcimento equo in caso di malasanità o errore sanitario richiede una rigorosa ricostruzione del nesso causale e una quantificazione medico-legale precisa. Lo Studio Legale Avv. Anna Fusco assiste i pazienti danneggiati e i loro familiari in ogni fase della richiesta risarcitoria, sia in sede stragiudiziale sia in giudizio.",
       "Grazie alla collaborazione diretta con il medico legale in sede e consulenti specialistici, accompagniamo il cliente dalla valutazione preliminare della cartella clinica fino alla mediazione obbligatoria, all'accertamento tecnico preventivo o al giudizio presso il Tribunale di Latina e di Roma. Per gli incidenti stradali è attiva la pagina dedicata all'Infortunistica Stradale con assistenza legale gratuita a risultato.",
     ],
     approccio: [
@@ -364,7 +364,7 @@ export const areeLegali: AreaLegale[] = [
     ],
     faqs: [
       {
-        q: "Come si valuta un sospetto caso di malasanità o errore medico a Terracina?",
+        q: "Come si valuta un sospetto caso di malasanità o errore medico?",
         a: "Il primo passo è acquisire la cartella clinica completa e sottoporla a un esame congiunto tra l'Avvocato e il medico legale in sede per accertare l'eventuale errore sanitario e il nesso causale con il danno subito.",
       },
       {
@@ -372,7 +372,7 @@ export const areeLegali: AreaLegale[] = [
         a: "Sì. La legge Gelli-Bianco prevede come condizione di procedibilità il tentativo obbligatorio di conciliazione tramite accertamento tecnico preventivo (art. 696-bis c.p.c.) o mediazione, che gestiamo integralmente con il supporto del medico legale.",
       },
       {
-        q: "Come funziona invece per gli incidenti stradali a Terracina e dintorni?",
+        q: "Come funziona invece per gli incidenti stradali?",
         a: "Per gli incidenti stradali (sinistri lievi, gravi e mortali) offriamo un servizio dedicato di infortunistica stradale con assistenza legale gratuita, pagamento in percentuale al risultato, medico legale in sede e difesa civile e penale.",
       },
     ],
@@ -402,8 +402,8 @@ export const areeLegali: AreaLegale[] = [
     h1: "Avvocato per Recupero Crediti a Terracina",
     serviceType: "Recupero Crediti Stragiudiziale, Decreti Ingiuntivi ed Esecuzioni",
     intro: [
-      "Fatture insolute, canoni di locazione non corrisposti, quote condominiali o prestiti non restituiti incidono direttamente sulla liquidità di aziende, professionisti e privati. Lo Studio Legale Avv. Anna Fusco assiste i creditori di Terracina, Sabaudia, San Felice Circeo, Pontinia, Fondi e Latina con procedure mirate ed efficaci.",
-      "Prima di intraprendere azioni giudiziali valutiamo sempre la convenienza economica e la solvibilità del debitore, così da scegliere lo strumento più rapido tra recupero stragiudiziale, decreto ingiuntivo ed esecuzione forzata presso il Giudice di Pace di Terracina o il Tribunale di Latina.",
+      "Fatture insolute, canoni di locazione non corrisposti, quote condominiali o prestiti non restituiti incidono direttamente sulla liquidità di aziende, professionisti e privati. Lo Studio Legale Avv. Anna Fusco assiste imprese, professionisti, condomini e privati con procedure mirate ed efficaci.",
+      "Prima di intraprendere azioni giudiziali valutiamo sempre la convenienza economica e la solvibilità del debitore, così da scegliere lo strumento più rapido tra recupero stragiudiziale, decreto ingiuntivo ed esecuzione forzata presso gli uffici giudiziari competenti.",
     ],
     approccio: [
       {
@@ -468,7 +468,7 @@ export const areeLegali: AreaLegale[] = [
     h1: "Avvocato Tributarista a Terracina",
     serviceType: "Diritto Tributario, Contenzioso Fiscale e Cartelle Esattoriali",
     intro: [
-      "Ricevere un avviso di accertamento, una cartella esattoriale o un preavviso di fermo amministrativo richiede un controllo immediato dei termini (di norma 60 giorni per l'impugnazione) e della legittimità dell'atto. Lo Studio Legale Avv. Anna Fusco assiste privati, professionisti e imprese di Terracina, Sabaudia, San Felice Circeo, Pontinia e Fondi nel contenzioso fiscale.",
+      "Ricevere un avviso di accertamento, una cartella esattoriale o un preavviso di fermo amministrativo richiede un controllo immediato dei termini (di norma 60 giorni per l'impugnazione) e della legittimità dell'atto. Lo Studio Legale Avv. Anna Fusco assiste privati, professionisti e imprese nel contenzioso fiscale e nei rapporti con l'ente di riscossione.",
       "Esaminiamo vizi di notifica, decadenze, prescrizioni e profili di merito per attivare istanze di autotutela, accertamenti con adesione o ricorsi dinanzi alle Corti di Giustizia Tributaria di primo e secondo grado.",
     ],
     approccio: [
@@ -504,7 +504,7 @@ export const areeLegali: AreaLegale[] = [
         a: "Sì. Se tra la notifica di un atto e quello successivo è decorso il termine di prescrizione previsto per quello specifico tributo senza validi atti interruttivi, è possibile chiederne l'annullamento.",
       },
       {
-        q: "Seguite anche contenziosi su tributi locali come IMU e TARI a Terracina e dintorni?",
+        q: "Seguite anche contenziosi su tributi locali come IMU e TARI?",
         a: "Sì. Assistiamo contribuenti e attività economiche anche nei ricorsi contro avvisi di accertamento e ingiunzioni emessi dai Comuni del territorio pontino.",
       },
     ],
@@ -534,7 +534,7 @@ export const areeLegali: AreaLegale[] = [
     h1: "Avvocato di Diritto Amministrativo a Terracina",
     serviceType: "Diritto Amministrativo, Edilizia, Urbanistica e Ricorsi al TAR",
     intro: [
-      "I rapporti tra cittadini, imprese e Pubblica Amministrazione richiedono competenza specifica su termini perentori — in genere 60 giorni per il ricorso al TAR o 120 giorni per il ricorso straordinario — e conoscenza del processo amministrativo telematico (PAT). Lo Studio Legale Avv. Anna Fusco assiste privati, tecnici e aziende di Terracina, Sabaudia, San Felice Circeo, Pontinia e Fondi davanti agli enti locali e alla giustizia amministrativa.",
+      "I rapporti tra cittadini, imprese e Pubblica Amministrazione richiedono competenza specifica su termini perentori — in genere 60 giorni per il ricorso al TAR o 120 giorni per il ricorso straordinario — e conoscenza del processo amministrativo telematico (PAT). Lo Studio Legale Avv. Anna Fusco assiste privati, tecnici e aziende davanti agli enti locali e alla giustizia amministrativa.",
       "Forte di una formazione dedicata al Processo Amministrativo Telematico e alla gestione di procedimenti davanti al TAR del Lazio (Sezione Staccata di Latina e sede di Roma), lo Studio interviene sia in fase procedimentale — con accessi agli atti e memorie ex L. 241/1990 — sia nella tutela cautelare e di merito.",
     ],
     approccio: [
@@ -546,7 +546,7 @@ export const areeLegali: AreaLegale[] = [
       {
         titolo: "Edilizia, urbanistica e demanio costiero",
         descrizione:
-          "Assistenza su permessi di costruire, ordinanze di demolizione o sospensione, vincoli paesaggistici, sanatorie e concessioni sul territorio costiero di Terracina e del Circeo.",
+          "Assistenza su permessi di costruire, ordinanze di demolizione o sospensione, vincoli paesaggistici, sanatorie e concessioni sul territorio costiero pontino.",
       },
       {
         titolo: "Ricorsi al TAR con istanze cautelari",
@@ -570,7 +570,7 @@ export const areeLegali: AreaLegale[] = [
         a: "Sì. Quando l'amministrazione invia un preavviso di rigetto o avvia un procedimento sanzionatorio, è possibile esercitare l'accesso agli atti e depositare memorie e documenti integrativi per tutelare la propria posizione prima del provvedimento finale.",
       },
       {
-        q: "Lo Studio segue pratiche di edilizia e concessioni a Terracina e nei comuni costieri?",
+        q: "Lo Studio segue pratiche di edilizia e concessioni anche nei comuni costieri?",
         a: "Sì. Affianchiamo privati, operatori turistici e professionisti tecnici su titoli edilizi, vincoli territoriali, sanzioni amministrative e concessioni demaniali, dialogando anche con geometri, architetti e ingegneri di parte.",
       },
     ],
@@ -601,7 +601,7 @@ export const areeLegali: AreaLegale[] = [
     serviceType: "Diritto Condominiale, Delibere Assembleari e Parti Comuni",
     intro: [
       "Le liti condominiali — dall'impugnazione di una delibera assembleare ai danni da infiltrazioni, fino alla ripartizione di lavori straordinari o alla morosità delle quote — richiedono una conoscenza specialistica della riforma del condominio e della giurisprudenza aggiornata. L'Avv. Anna Fusco vanta formazione specifica e attestati dedicati al diritto condominiale.",
-      "Dalla sede di Terracina in Via Palermo 16 assistiamo sia amministratori di condominio sia singoli proprietari di Terracina, Sabaudia, San Felice Circeo, Pontinia, Fondi e Latina in mediazione obbligatoria e davanti al Giudice di Pace e al Tribunale di Latina.",
+      "Assistiamo sia amministratori di condominio sia singoli proprietari in mediazione obbligatoria e davanti al Giudice di Pace e al Tribunale di Latina.",
     ],
     approccio: [
       {
@@ -666,7 +666,7 @@ export const areeLegali: AreaLegale[] = [
     h1: "Avvocato di Diritto Societario a Terracina",
     serviceType: "Diritto Societario, Contrattualistica d'Impresa e Governance",
     intro: [
-      "Le imprese e le società di Terracina e del territorio pontino necessitano di un supporto legale capace di prevenire i rischi operativi e tutelare gli equilibri tra soci. Forte di un Master di II livello in Giurista d'Impresa presso l'Università Roma Tre, l'Avv. Anna Fusco affianca imprenditori, amministratori e PMI dalla sede di Terracina in Via Palermo 16.",
+      "Le imprese e le società del territorio pontino necessitano di un supporto legale capace di prevenire i rischi operativi e tutelare gli equilibri tra soci. Forte di un Master di II livello in Giurista d'Impresa presso l'Università Roma Tre, l'Avv. Anna Fusco affianca imprenditori, amministratori e PMI in ogni fase dell'attività aziendale.",
       "Offriamo assistenza sia nella fase fisiologica della vita aziendale — redazione di contratti commerciali, patti parasociali e operazioni societarie — sia nel contenzioso societario dinanzi al Tribunale di Latina e alle Sezioni Specializzate in Materia di Impresa di Roma.",
     ],
     approccio: [
@@ -683,7 +683,7 @@ export const areeLegali: AreaLegale[] = [
       {
         titolo: "Consulenza continuativa e coordinamento tecnico",
         descrizione:
-          "Affiancamento stabile alle aziende di Terracina, Sabaudia, San Felice Circeo, Pontinia e Fondi in sinergia con commercialisti e notai di fiducia.",
+          "Affiancamento stabile alle aziende del territorio in sinergia con commercialisti e notai di fiducia.",
       },
     ],
     ufficiGiudiziari: [
@@ -703,7 +703,7 @@ export const areeLegali: AreaLegale[] = [
       },
       {
         q: "Offrite consulenza legale continuativa per PMI e attività commerciali della zona?",
-        a: "Sì. Affianchiamo imprese e attività del territorio di Terracina e della provincia di Latina nella revisione dei contratti, nella gestione dei rapporti commerciali e nella tutela dei crediti aziendali.",
+        a: "Sì. Affianchiamo imprese e attività del territorio pontino e della provincia di Latina nella revisione dei contratti, nella gestione dei rapporti commerciali e nella tutela dei crediti aziendali.",
       },
     ],
     chatPrompt:
@@ -763,7 +763,7 @@ export const areeLegali: AreaLegale[] = [
         a: "È sufficiente contattare lo Studio per una breve verifica preliminare indicando la tipologia di pratica e le eventuali scadenze già notificate.",
       },
       {
-        q: "Quali sono le materie principali seguite dallo Studio a Terracina?",
+        q: "Quali sono le materie principali seguite dallo Studio?",
         a: "Lo Studio opera prioritariamente in Infortunistica Stradale, Diritto Civile, Diritto di Famiglia, Diritto Penale, Risarcimento Danni, Recupero Crediti, Diritto Tributario, Diritto Amministrativo, Diritto Condominiale e Diritto Societario.",
       },
       {
