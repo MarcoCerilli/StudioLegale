@@ -46,31 +46,32 @@ import { Sparkles, ArrowRight, X } from "@lucide/astro";
 <script>
   const toast = document.getElementById('free-consult-toast');
   const closeBtn = document.getElementById('close-free-consult-toast');
-  const STORAGE_KEY = 'slf_free_consult_dismissed';
+  let autoHideTimer: number | undefined;
 
-  function hideToast(persist = true) {
+  function clearAutoHide() {
+    if (autoHideTimer) {
+      window.clearTimeout(autoHideTimer);
+      autoHideTimer = undefined;
+    }
+  }
+
+  function hideToast() {
+    clearAutoHide();
     if (!toast) return;
     toast.classList.add('opacity-0', '-translate-y-3', 'md:translate-y-4', 'pointer-events-none');
     toast.classList.remove('opacity-100', 'translate-y-0', 'md:translate-y-0', 'pointer-events-auto');
-    setTimeout(() => {
+    window.setTimeout(() => {
       toast.classList.add('hidden');
     }, 350);
-    if (persist) {
-      try {
-        sessionStorage.setItem(STORAGE_KEY, '1');
-      } catch {
-        // Ignora errori storage in navigazione privata restrittiva
-      }
-    }
+  }
+
+  function scheduleAutoHide(delayMs = 8000) {
+    clearAutoHide();
+    autoHideTimer = window.setTimeout(hideToast, delayMs);
   }
 
   function showToast() {
     if (!toast) return;
-    try {
-      if (sessionStorage.getItem(STORAGE_KEY) === '1') return;
-    } catch {
-      // Continua comunque
-    }
     const waWidget = document.getElementById('wa-widget');
     if (waWidget && !waWidget.classList.contains('hidden')) return;
 
@@ -79,16 +80,20 @@ import { Sparkles, ArrowRight, X } from "@lucide/astro";
       toast.classList.remove('opacity-0', '-translate-y-3', 'md:translate-y-4', 'pointer-events-none');
       toast.classList.add('opacity-100', 'translate-y-0', 'md:translate-y-0', 'pointer-events-auto');
     });
+    scheduleAutoHide(8000);
   }
 
-  closeBtn?.addEventListener('click', () => hideToast(true));
+  closeBtn?.addEventListener('click', hideToast);
+  toast?.addEventListener('mouseenter', clearAutoHide);
+  toast?.addEventListener('mouseleave', () => scheduleAutoHide(4000));
+  toast?.addEventListener('focusin', clearAutoHide);
 
   document.addEventListener('click', (e) => {
     const target = e.target as HTMLElement;
     if (target.closest('[data-open-chat], #wa-trigger')) {
-      hideToast(true);
+      hideToast();
     }
   });
 
-  window.setTimeout(showToast, 3500);
+  window.setTimeout(showToast, 2500);
 </script>
