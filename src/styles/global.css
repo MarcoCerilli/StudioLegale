@@ -12,6 +12,10 @@
 }
 
 @layer base {
+  :root {
+    --mobile-bottom-offset: max(2px, calc(env(safe-area-inset-bottom, 0px) * 0.4));
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
