@@ -1,0 +1,94 @@
+---
+import { Sparkles, ArrowRight, X } from "@lucide/astro";
+---
+
+<aside
+  id="free-consult-toast"
+  role="complementary"
+  aria-label="Prima consulenza gratuita"
+  class="fixed left-4 right-4 sm:right-auto sm:w-84 bottom-[calc(4rem+var(--mobile-bottom-offset))] md:bottom-8 md:left-8 z-40 bg-white/98 backdrop-blur-md border border-rosewood-light/40 rounded-2xl shadow-[0_18px_45px_rgba(45,36,36,0.18)] p-4 sm:p-5 opacity-0 translate-y-4 pointer-events-none transition-all duration-500 hidden"
+>
+  <button
+    type="button"
+    id="close-free-consult-toast"
+    aria-label="Chiudi avviso prima consulenza gratuita"
+    class="cursor-pointer absolute top-3 right-3 w-7 h-7 rounded-full flex items-center justify-center text-charcoal/50 hover:text-charcoal hover:bg-cream transition-colors"
+  >
+    <X class="w-4 h-4" />
+  </button>
+
+  <div class="pr-6">
+    <div class="inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.22em] text-rosewood mb-1.5">
+      <Sparkles class="w-3 h-3" />
+      <span>Studio Legale Anna Fusco</span>
+    </div>
+
+    <p class="font-serif text-base sm:text-lg font-semibold text-charcoal leading-tight mb-1.5">
+      Prima Consulenza Gratuita
+    </p>
+
+    <p class="text-xs text-charcoal/75 font-light leading-relaxed mb-3.5">
+      Valida per tutte le materie trattate dallo Studio. Richiedi un colloquio preliminare riservato, senza impegno.
+    </p>
+
+    <button
+      type="button"
+      data-open-chat
+      data-chat-msg="Salve Avvocato Fusco, vorrei prenotare la prima consulenza gratuita."
+      class="cursor-pointer inline-flex items-center justify-center gap-2 w-full bg-charcoal text-white border border-charcoal px-4 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-[0.16em] hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 min-h-10"
+    >
+      <span>Richiedi Consulenza Gratuita</span>
+      <ArrowRight class="w-3.5 h-3.5 text-rosewood-light" />
+    </button>
+  </div>
+</aside>
+
+<script>
+  const toast = document.getElementById('free-consult-toast');
+  const closeBtn = document.getElementById('close-free-consult-toast');
+  const STORAGE_KEY = 'slf_free_consult_dismissed';
+
+  function hideToast(persist = true) {
+    if (!toast) return;
+    toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+    toast.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+    setTimeout(() => {
+      toast.classList.add('hidden');
+    }, 350);
+    if (persist) {
+      try {
+        sessionStorage.setItem(STORAGE_KEY, '1');
+      } catch {
+        // Ignora errori storage in navigazione privata restrittiva
+      }
+    }
+  }
+
+  function showToast() {
+    if (!toast) return;
+    try {
+      if (sessionStorage.getItem(STORAGE_KEY) === '1') return;
+    } catch {
+      // Continua comunque
+    }
+    const waWidget = document.getElementById('wa-widget');
+    if (waWidget && !waWidget.classList.contains('hidden')) return;
+
+    toast.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+    });
+  }
+
+  closeBtn?.addEventListener('click', () => hideToast(true));
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    if (target.closest('[data-open-chat], #wa-trigger')) {
+      hideToast(true);
+    }
+  });
+
+  window.setTimeout(showToast, 3500);
+</script>

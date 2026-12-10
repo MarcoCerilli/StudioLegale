@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import WhatsAppWidget from '../components/WhatsAppWidget.astro';
 import NavFooter from '../components/NavFooter.astro';
+import PrimaConsulenzaBanner from '../components/PrimaConsulenzaBanner.astro';
 import { areePrioritarie, getAreaHref } from '../data/aree';
 
 interface Props {
@@ -157,7 +158,7 @@ const faqJsonLd = {
       "acceptedAnswer": {
         "@type": "Answer",
         "text":
-          "È possibile richiedere un colloquio preliminare contattando direttamente lo Studio Legale Fusco al +39 329 124 6316, tramite chat o WhatsApp, oppure via email. Lo studio riceve su appuntamento in Via Palermo 16 a Terracina.",
+          "La prima consulenza preliminare è gratuita per tutte le materie trattate dallo Studio. È possibile prenotare contattando lo Studio Legale Anna Fusco al +39 329 124 6316, tramite chat o WhatsApp, oppure via email. Lo studio riceve su appuntamento in Via Palermo 16 a Terracina.",
       },
     },
     {
@@ -269,6 +270,7 @@ const jsonLdList: Record<string, unknown>[] = [
   <body class="selection:bg-rosewood-light/30 overflow-x-hidden">
     <slot />
 
+    <PrimaConsulenzaBanner />
     <WhatsAppWidget />
     {!hideNavFooter && <NavFooter />}
   </body>
